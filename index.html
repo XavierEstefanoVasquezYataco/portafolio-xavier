@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/mockups.css">
 
   <!-- Favicon en formato SVG embebido -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2307090e'/><path d='M30 25 L70 25 L50 50 L70 75 L30 75 L50 50 Z' fill='%2300f0ff'/></svg>">
@@ -458,35 +459,93 @@
       <div class="container">
         
         <div class="section-header">
-          <span class="section-label">Módulo 03 // Sectores Recuperados</span>
+          <span class="section-label font-mono">Módulo 03 // Sectores Recuperados</span>
           <h2 class="section-title">Repositorios & Soluciones de Ingeniería</h2>
           <p class="section-description">
-            Cada proyecto representa un sector LBA recuperado y auditado. Proyectos activos en desarrollo continuo y proyectos publicados listos para inspección.
+            Cada proyecto representa un sector LBA recuperado, catalogado y auditado con vista previa de su simulación gráfica. Explora el código fuente y las fichas de ingeniería.
           </p>
         </div>
 
-        <!-- Filtros de Sectores -->
-        <div class="projects-filters" role="tablist" aria-label="Filtrar proyectos">
-          <button type="button" class="filter-btn active" data-filter="todos" role="tab" aria-selected="true">
-            [TODOS]
-          </button>
-          <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">
-            WEB
-          </button>
-          <button type="button" class="filter-btn" data-filter="datos" role="tab" aria-selected="false">
-            DATOS
-          </button>
-          <button type="button" class="filter-btn" data-filter="juegos" role="tab" aria-selected="false">
-            JUEGOS
-          </button>
-          <button type="button" class="filter-btn" data-filter="java" role="tab" aria-selected="false">
-            JAVA
+        <!-- Barra de Búsqueda Instantánea -->
+        <div class="projects-search-bar" role="search" aria-label="Búsqueda de proyectos">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="projectSearchInput" class="projects-search-input" placeholder="Buscar por nombre, tecnología (Java, C++, TypeScript, Python...) o descripción..." aria-label="Buscar proyectos por nombre, descripción o tecnología">
+            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Limpiar campo de búsqueda">&times;</button>
+          </div>
+        </div>
+
+        <!-- Contenedor de Filtros: Categorías y Tecnologías -->
+        <div class="projects-filters-container">
+          <!-- Filtros por Categoría -->
+          <div class="filter-group" role="tablist" aria-label="Filtrar por categoría">
+            <span class="filter-group-label font-mono">Categoría:</span>
+            <button type="button" class="filter-btn category-filter-btn active" data-category="todos" role="tab" aria-selected="true">
+              [TODOS]
+            </button>
+            <button type="button" class="filter-btn category-filter-btn" data-category="web" role="tab" aria-selected="false">
+              Desarrollo web
+            </button>
+            <button type="button" class="filter-btn category-filter-btn" data-category="java" role="tab" aria-selected="false">
+              Java
+            </button>
+            <button type="button" class="filter-btn category-filter-btn" data-category="datos" role="tab" aria-selected="false">
+              Análisis de datos
+            </button>
+            <button type="button" class="filter-btn category-filter-btn" data-category="juegos" role="tab" aria-selected="false">
+              Videojuegos
+            </button>
+            <button type="button" class="filter-btn category-filter-btn" data-category="ia-tools" role="tab" aria-selected="false">
+              IA y Herramientas
+            </button>
+          </div>
+
+          <!-- Filtros por Tecnología -->
+          <div class="filter-group" role="tablist" aria-label="Filtrar por tecnología">
+            <span class="filter-group-label font-mono">Tecnología:</span>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip active" data-tech="todas" role="tab" aria-selected="true">
+              Todas
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="Java" role="tab" aria-selected="false">
+              Java
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="JavaScript" role="tab" aria-selected="false">
+              JavaScript
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="TypeScript" role="tab" aria-selected="false">
+              TypeScript
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="Python" role="tab" aria-selected="false">
+              Python
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="Power BI" role="tab" aria-selected="false">
+              Power BI
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="C++" role="tab" aria-selected="false">
+              C++
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="MySQL" role="tab" aria-selected="false">
+              MySQL
+            </button>
+            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="HTML/CSS" role="tab" aria-selected="false">
+              HTML/CSS
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Estado y Contador de Proyectos -->
+        <div class="projects-status-bar" aria-live="polite">
+          <span id="projectsCount" class="projects-counter">
+            Mostrando <strong>8</strong> de <strong>8</strong> sectores LBA recuperados
+          </span>
+          <button type="button" id="resetFiltersBtn" class="reset-filters-btn font-mono" style="display:none;" aria-label="Restablecer filtros de proyectos">
+            [Restablecer filtros]
           </button>
         </div>
 
-        <!-- Contenedor dinámico de proyectos -->
+        <!-- Contenedor dinámico de proyectos (Grid adaptable) -->
         <div id="projectsGrid" class="projects-grid" aria-live="polite">
-          <!-- Renderizado dinámico con fallback estático por js/projects.js -->
+          <!-- Renderizado dinámico con mockups por js/projects.js -->
         </div>
 
       </div>
@@ -672,7 +731,7 @@
   </main>
 
   <!-- ===============================
-       MODAL DE ESTUDIO DE CASO (FICHA TÉCNICA)
+       MODAL DE ESTUDIO DE CASO (FICHA TÉCNICA & MOCKUP)
        =============================== -->
   <div id="caseStudyModal" class="case-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="case-modal">
@@ -680,7 +739,21 @@
         <h3 id="modalTitle" class="case-modal-title font-mono">Ficha Técnica // Sector LBA</h3>
         <button type="button" id="closeModalBtn" class="close-modal-btn" aria-label="Cerrar modal">&times;</button>
       </div>
-      <div class="case-modal-body">
+
+      <!-- Selector de pestañas Ficha Técnica / Simulación UI -->
+      <div id="caseStudyTabs" class="modal-tabs" style="display:none;">
+        <button type="button" class="modal-tab-btn active" id="tabBtnFicha" data-tab="ficha">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          01. Ficha Técnica
+        </button>
+        <button type="button" class="modal-tab-btn" id="tabBtnMockup" data-tab="mockup">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          02. Simulación UI (Mockup)
+        </button>
+      </div>
+
+      <!-- Cuerpo de Ficha Técnica -->
+      <div id="caseStudyBodyFicha" class="case-modal-body">
         
         <div class="case-block">
           <span class="case-block-label">01. Problema Abordado</span>
@@ -713,6 +786,35 @@
         </div>
 
       </div>
+
+      <!-- Cuerpo de Simulación UI del Proyecto -->
+      <div id="caseStudyBodyMockup" class="case-modal-body mockup-scope" style="display:none; padding:16px;">
+        <!-- Mockup dinámico inyectado aquí -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===============================
+       MODAL DE SIMULACIÓN UI (MOCKUP EXPANDIDO)
+       =============================== -->
+  <div id="mockupModal" class="mockup-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mockupModalTitle">
+    <div class="mockup-modal-container">
+      <div class="mockup-modal-header">
+        <div class="mockup-modal-title-group">
+          <span class="font-mono" style="color:var(--accent); font-size:0.75rem;">// SIMULACIÓN FORENSE & PROTOTIPO INTERACTIVO</span>
+          <h3 id="mockupModalTitle" class="mockup-modal-title">Simulación UI</h3>
+        </div>
+        <div class="mockup-modal-actions">
+          <a id="mockupExternalLink" href="assets/mockups/mockups-portafolio.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="Abrir galería completa en nueva pestaña">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Ver Todo [HTML]
+          </a>
+          <button type="button" id="closeMockupModalBtn" class="close-modal-btn" aria-label="Cerrar simulación">&times;</button>
+        </div>
+      </div>
+      <div class="mockup-modal-body mockup-scope" id="mockupModalContent">
+        <!-- Mockup inyectado dinámicamente -->
+      </div>
     </div>
   </div>
 
@@ -735,6 +837,7 @@
 
   <!-- Scripts -->
   <script src="js/hero-scan.js"></script>
+  <script src="js/mockups.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
 </body>

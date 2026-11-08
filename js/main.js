@@ -69,14 +69,31 @@
       case 'ayuda':
         lineResponse.innerHTML = `Comandos disponibles:<br>
         - <strong>status</strong>: Muestra el estado del centro de recuperación.<br>
+        - <strong>mockups</strong>: Muestra las simulaciones y prototipos interactivos.<br>
         - <strong>cv</strong>: Abre el enlace de descarga del CV.<br>
         - <strong>contact</strong>: Muestra correos y teléfonos de Xavier.<br>
         - <strong>stack</strong>: Lista el núcleo tecnológico.<br>
         - <strong>clear</strong>: Limpia el registro de la consola.`;
         break;
 
+      case 'mockups':
+      case 'mockup':
+      case 'simulaciones':
+      case 'proyectos':
+        lineResponse.innerHTML = `<span style="color:var(--accent);">[8 SECTORES LBA RECUPERADOS CON MOCKUP]:</span><br>
+        1. <strong>EduManager Pro</strong> (Gestión Escolar · Java / Web)<br>
+        2. <strong>Minimarket La Esquina</strong> (Inventario · Java MVC & MySQL)<br>
+        3. <strong>Power BI Ventas</strong> (DAX & Modelo Estrella)<br>
+        4. <strong>Mini Aventura RPG v2</strong> (Motor C++20 por Turnos)<br>
+        5. <strong>Sumaq Gym Pro</strong> (Gestión Fitness · TypeScript)<br>
+        6. <strong>Óptica Renzo Lens</strong> (Cotizador Oftálmico JS)<br>
+        7. <strong>Los Musikeros</strong> (Producción Netlify Edge)<br>
+        8. <strong>xavier-job-agent</strong> (Motor de IA & NLP en Python)<br>
+        <a href="assets/mockups/mockups-portafolio.html" target="_blank" style="color:var(--accent); text-decoration:underline;">[Abrir Galería de Mockups Completa]</a>`;
+        break;
+
       case 'status':
-        lineResponse.innerHTML = `<span style="color:var(--status-recovered);">[OK] 7 Sectores LBA recuperados | UTP 7° ciclo | Décimo Superior | Lima, Perú.</span>`;
+        lineResponse.innerHTML = `<span style="color:var(--status-recovered);">[OK] 8 Sectores LBA recuperados | UTP 7° ciclo | Décimo Superior | Lima, Perú.</span>`;
         break;
 
       case 'cv':

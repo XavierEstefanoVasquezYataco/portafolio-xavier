@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería de Mockups — Xavier Estefano Vásquez Yataco</title>
+<meta name="description" content="Prototipos y simulaciones interactivas de software para el portafolio de Xavier Estefano Vásquez Yataco.">
+<style>
+:root{--bg:#050b12;--panel:#0b1620;--panel2:#0e1d29;--line:rgba(0,255,163,.16);--text:#e7f6f1;--muted:#8ba3ad;--green:#00ffa3;--cyan:#22d3ee;--amber:#ffb703;--red:#ff5d5d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 20% 10%,#07202a,#050b12 60%);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;padding:20px 18px 50px}
+
+/* Barra superior de navegación de vuelta al portafolio */
+.gallery-nav{max-width:1150px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;background:rgba(11,22,32,.9);border:1px solid var(--line);border-radius:12px;padding:12px 18px;backdrop-filter:blur(8px);flex-wrap:wrap;gap:12px}
+.gallery-nav-brand{display:flex;align-items:center;gap:10px;font-family:ui-monospace,monospace;font-size:.85rem;color:var(--green);text-decoration:none;font-weight:700}
+.gallery-nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gallery-nav-link{font-size:.72rem;font-family:ui-monospace,monospace;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid transparent;transition:all .2s ease}
+.gallery-nav-link:hover{color:var(--cyan);border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.08)}
+.gallery-back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(0,255,163,.12);border:1px solid var(--green);color:var(--green);padding:6px 14px;border-radius:8px;font-size:.78rem;font-weight:700;text-decoration:none;transition:all .2s ease}
+.gallery-back-btn:hover{background:var(--green);color:#04121a;box-shadow:0 0 14px rgba(0,255,163,.4)}
+
+.wrap{max-width:1150px;margin:auto;display:grid;gap:34px}
+.mockup{background:linear-gradient(145deg,rgba(11,22,32,.98),rgba(7,15,22,.98));border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 25px 70px rgba(0,0,0,.5);scroll-margin-top:20px}
+.scan{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,255,163,.13),transparent);width:32%;animation:scan 5s linear infinite}
+@keyframes scan{from{transform:translateX(-130%)}to{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){.scan{display:none;animation:none}}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;background:rgba(0,255,163,.05);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--cyan));color:#04121a;font-weight:800;font-family:ui-monospace,monospace}
+.brand h2{font-size:1rem}.brand small{display:block;color:var(--muted);font-family:ui-monospace,monospace;font-size:.68rem}
+.tag{font-family:ui-monospace,monospace;font-size:.66rem;color:var(--green);border:1px solid var(--line);background:rgba(0,255,163,.07);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.body{padding:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.head h3{font-size:1.25rem}.head p{color:var(--muted);font-size:.82rem;margin-top:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:rgba(0,255,163,.08);color:var(--green);padding:8px 13px;border-radius:8px;font-size:.76rem;font-weight:700;cursor:pointer;transition:all .2s ease;font-family:inherit}
+.btn:hover{background:rgba(0,255,163,.18);color:#fff}
+.btn.ghost{background:transparent;color:#c8d8d3}
+.btn.ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:12px;padding:14px;transition:transform .2s ease}
+.kpi:hover{transform:translateY(-2px)}
+.kpi.cyan{border-left-color:var(--cyan)}.kpi.amber{border-left-color:var(--amber)}.kpi.red{border-left-color:var(--red)}
+.kpi small{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.5px;display:block}
+.kpi b{display:block;font-size:1.4rem;margin:6px 0 2px;font-family:ui-monospace,monospace}
+.kpi span{font-family:ui-monospace,monospace;font-size:.68rem;color:var(--green)}
+.kpi.cyan span{color:var(--cyan)}.kpi.amber span{color:var(--amber)}.kpi.red span{color:var(--red)}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h4{font-size:.9rem;margin-bottom:14px}.card h4 span{color:var(--muted);font-weight:400;font-size:.72rem}
+.bars{display:flex;align-items:flex-end;gap:12px;height:150px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;text-align:center;height:100%}
+.bar i{display:block;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--green),rgba(0,255,163,.08));min-height:4px}
+.bar span{font-size:.66rem;color:var(--muted);font-family:ui-monospace,monospace}
+.donut{width:130px;height:130px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--green) 0 46%,var(--cyan) 46% 72%,var(--amber) 72% 90%,#31536b 90%)}
+.donut div{width:82px;height:82px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:.68rem;color:var(--muted);text-align:center;line-height:1.2}
+.legend{font-size:.75rem;display:grid;gap:7px}
+.legend div{display:flex;justify-content:space-between;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:6px;min-width:480px}
+th{text-align:left;color:var(--muted);font-size:.64rem;text-transform:uppercase;letter-spacing:.6px;padding:9px 7px;border-bottom:1px solid var(--line);font-family:ui-monospace,monospace}
+td{padding:10px 7px;border-bottom:1px solid rgba(255,255,255,.05);color:#d7e6e1}
+.pill{padding:3px 8px;border-radius:999px;font-size:.65rem;font-weight:700;display:inline-block;font-family:ui-monospace,monospace}
+.ok{background:rgba(0,255,163,.12);color:var(--green)}.warn{background:rgba(255,183,3,.14);color:var(--amber)}.bad{background:rgba(255,93,93,.14);color:var(--red)}
+.note{margin-top:14px;text-align:center;font-family:ui-monospace,monospace;font-size:.63rem;color:var(--muted);letter-spacing:.7px}
+
+/* Minijuego RPG */
+.game{background:linear-gradient(180deg,#0b1a24,#071018);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden}
+.arena{height:220px;border-radius:10px;background:linear-gradient(180deg,#12283a,#0a1620);position:relative;overflow:hidden;border:1px solid rgba(34,211,238,.18)}
+.ground{position:absolute;bottom:0;left:0;right:0;height:58px;background:linear-gradient(180deg,#123243,#0a1b25);border-top:2px solid rgba(0,255,163,.25)}
+.hero,.enemy{position:absolute;bottom:58px;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:1.6rem;user-select:none;transition:transform .2s ease}
+.hero{left:18%;background:linear-gradient(135deg,#00ffa3,#0e7490);box-shadow:0 0 22px rgba(0,255,163,.35)}
+.enemy{right:18%;background:linear-gradient(135deg,#ff5d5d,#7f1d1d);box-shadow:0 0 22px rgba(255,93,93,.3)}
+.hero.hit,.enemy.hit{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) scale(0.95)}75%{transform:translateX(8px) scale(1.05)}}
+.hp{position:absolute;top:14px;width:190px}
+.hp.left{left:16px}.hp.right{right:16px;text-align:right}
+.hp small{display:block;color:var(--muted);font-size:.66rem;font-family:ui-monospace,monospace;margin-bottom:4px}
+.track{height:10px;background:#12242e;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.fill{height:100%;background:linear-gradient(90deg,#00ffa3,#22d3ee);transition:width .35s ease}
+.enemy-fill{background:linear-gradient(90deg,#ff5d5d,#ffb703);margin-left:auto}
+.battle-log{margin-top:10px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:ui-monospace,monospace;font-size:.74rem;color:var(--cyan);min-height:34px;display:flex;align-items:center;justify-content:space-between}
+.combat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.combat button{background:rgba(0,255,163,.07);border:1px solid var(--line);color:#d7e6e1;padding:10px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s ease;font-family:inherit}
+.combat button:hover:not(:disabled){background:rgba(0,255,163,.18);color:#fff;border-color:var(--green);transform:translateY(-1px)}
+.combat button:disabled{opacity:.4;cursor:not-allowed}
+
+/* Planes de Sumaq Gym */
+.gym-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.gym-plan{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .2s ease}
+.gym-plan:hover,.gym-plan.active{border-color:var(--green);background:rgba(0,255,163,.1)}
+.gym-price{font-size:1.15rem;font-family:ui-monospace,monospace;color:var(--green);margin:4px 0}
+
+/* Opciones de Óptica */
+.optica-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.optica-card{background:var(--panel);border:1px solid rgba(34,211,238,.3);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .2s ease}
+.optica-card:hover,.optica-card.active{border-color:var(--cyan);background:rgba(34,211,238,.12)}
+
+/* Musikeros Player */
+.musikeros-box{background:linear-gradient(135deg,rgba(14,29,44,.9),rgba(7,16,25,.9));border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+.play-btn{width:38px;height:38px;border-radius:50%;background:var(--green);color:#04121a;border:none;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;font-weight:700}
+.eq-bars{display:flex;align-items:flex-end;gap:3px;height:30px}
+.eq-col{width:4px;background:linear-gradient(180deg,var(--cyan),var(--green));border-radius:2px;animation:eqBounce 1s ease-in-out infinite alternate}
+.eq-col:nth-child(2){animation-delay:.2s}
+.eq-col:nth-child(3){animation-delay:.4s}
+.eq-col:nth-child(4){animation-delay:.1s}
+.eq-col:nth-child(5){animation-delay:.3s}
+@keyframes eqBounce{0%{height:6px}100%{height:28px}}
+
+/* Job Agent Console */
+.ja-console{background:#04090f;border:1px solid rgba(0,255,163,.25);border-radius:8px;padding:12px;font-family:ui-monospace,monospace;font-size:.74rem;color:var(--cyan);display:flex;flex-direction:column;gap:5px;max-height:160px;overflow-y:auto}
+
+@media(max-width:820px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+  .combat{grid-template-columns:repeat(2,1fr)}
+  .gym-plans,.optica-grid{grid-template-columns:1fr}
+  .hero{left:10%}.enemy{right:10%}
+  .hp{width:140px}
+}
+@media(max-width:480px){
+  .kpis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<nav class="gallery-nav" aria-label="Navegación de galería de mockups">
+  <div class="gallery-nav-brand">
+    <span>&gt; XVY_NODE::MOCKUPS_LAB [8 SECTORES]</span>
+  </div>
+  <div class="gallery-nav-links">
+    <a href="#mockup-escolar" class="gallery-nav-link">EduManager</a>
+    <a href="#mockup-minimarket" class="gallery-nav-link">Minimarket</a>
+    <a href="#mockup-powerbi" class="gallery-nav-link">Power BI</a>
+    <a href="#mockup-rpg" class="gallery-nav-link">RPG C++</a>
+    <a href="#mockup-sumaq" class="gallery-nav-link">Sumaq Gym</a>
+    <a href="#mockup-optica" class="gallery-nav-link">Óptica</a>
+    <a href="#mockup-musikeros" class="gallery-nav-link">Musikeros</a>
+    <a href="#mockup-jobagent" class="gallery-nav-link">Job Agent</a>
+  </div>
+  <a href="../../index.html#projects" class="gallery-back-btn">
+    ← Volver al Portafolio
+  </a>
+</nav>
+
+<div class="wrap">
+
+<!-- 1. SISTEMA DE GESTIÓN ESCOLAR -->
+<article class="mockup" id="mockup-escolar">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">EM</div><div><h2>EduManager Pro</h2><small>Sistema de Gestión Escolar · Java / Web (LBA-0x5C19)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Dashboard administrativo y pedagógico</h3><p>Indicadores académicos, administrativos y financieros en tiempo real.</p></div><div class="btns"><button type="button" class="btn ghost" id="btnExportStandalone">Exportar</button><button type="button" class="btn" id="btnNewRecordStandalone">+ Nuevo registro</button></div></div>
+<section class="kpis">
+<div class="kpi"><small>Alumnos matriculados</small><b>1,248</b><span>+8.4% periodo anterior</span></div>
+<div class="kpi cyan"><small>Docentes activos</small><b>86</b><span>42 cursos activos</span></div>
+<div class="kpi amber"><small>Pagos pendientes</small><b>S/ 18,450</b><span>142 registros por cobrar</span></div>
+<div class="kpi red"><small>Pagos vencidos</small><b>27</b><span>Requieren seguimiento</span></div>
+</section>
+<section class="grid">
+<div class="card"><h4>Matrículas por grado <span>· Periodo académico</span></h4><div class="bars"><div class="bar"><i style="height:72%"></i><span>1°</span></div><div class="bar"><i style="height:88%"></i><span>2°</span></div><div class="bar"><i style="height:64%"></i><span>3°</span></div><div class="bar"><i style="height:79%"></i><span>4°</span></div><div class="bar"><i style="height:56%"></i><span>5°</span></div></div></div>
+<div class="card"><h4>Estado de pagos <span>· Tesorería</span></h4><div class="donut"><div>Estado<br>financiero</div></div><div class="legend"><div><span><i class="dot" style="background:var(--green)"></i>Pagado</span><b>46%</b></div><div><span><i class="dot" style="background:var(--cyan)"></i>Pendiente</span><b>26%</b></div><div><span><i class="dot" style="background:var(--amber)"></i>Por vencer</span><b>18%</b></div><div><span><i class="dot" style="background:#31536b"></i>Vencido</span><b>10%</b></div></div></div>
+</section>
+<section class="card" style="margin-top:12px"><h4>Últimos registros académicos</h4>
+<div class="table-wrap">
+<table><thead><tr><th>Estudiante</th><th>Grado</th><th>Curso</th><th>Promedio</th><th>Estado</th></tr></thead><tbody><tr><td>Carlos Ruiz</td><td>4° Secundaria</td><td>Matemática</td><td>17.5</td><td><span class="pill ok">Aprobado</span></td></tr><tr><td>Lucía Torres</td><td>3° Secundaria</td><td>Comunicación</td><td>18.0</td><td><span class="pill ok">Aprobado</span></td></tr><tr><td>Diego Ramírez</td><td>5° Secundaria</td><td>Ciencias</td><td>11.0</td><td><span class="pill warn">En proceso</span></td></tr></tbody></table>
+</div>
+</section>
+<div id="standaloneEscolarLog" class="battle-log" style="display:none; margin-top:12px;"></div>
+<p class="note">MOCKUP BASADO EN FUNCIONALIDADES DOCUMENTADAS · NO ES UNA CAPTURA REAL</p>
+</div>
+</article>
+
+<!-- 2. MINIMARKET INVENTARIO -->
+<article class="mockup" id="mockup-minimarket">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">MI</div><div><h2>Minimarket La Esquina</h2><small>Sistema de Inventario · Java MVC & MySQL (LBA-0x2E8D)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Gestión de inventario</h3><p>Control de productos, stock, precios y alertas de reposición.</p></div><div class="btns"><input type="text" id="standaloneSearch" placeholder="Buscar producto..." style="background:var(--panel); border:1px solid var(--line); color:#fff; padding:6px 10px; border-radius:6px; font-size:.75rem; font-family:ui-monospace,monospace; outline:none;"><button type="button" class="btn" id="btnRegisterStandalone">+ Registrar producto</button></div></div>
+<section class="kpis">
+<div class="kpi"><small>Productos registrados</small><b id="standaloneTotalKpi">128</b><span>4 categorías activas</span></div>
+<div class="kpi cyan"><small>Stock total</small><b>1,864</b><span>unidades disponibles</span></div>
+<div class="kpi amber"><small>Stock bajo</small><b>7</b><span>productos por reponer</span></div>
+<div class="kpi red"><small>Valor inventario</small><b>S/ 12,480</b><span>precio de compra</span></div>
+</section>
+<section class="card">
+<h4>Productos <span>· CRUD y control de stock relacional MySQL</span></h4>
+<div class="table-wrap">
+<table id="standaloneMinimarketTable"><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Stock</th><th>Precio venta</th><th>Estado</th></tr></thead><tbody>
+<tr><td>PM-001</td><td>Arroz 5 kg</td><td>Abarrotes</td><td>24</td><td>S/ 18.00</td><td><span class="pill ok">Activo</span></td></tr>
+<tr><td>PM-014</td><td>Leche evaporada</td><td>Lácteos</td><td>3</td><td>S/ 4.50</td><td><span class="pill warn">Stock bajo</span></td></tr>
+<tr><td>PM-027</td><td>Galletas chocolate</td><td>Snacks</td><td>48</td><td>S/ 2.80</td><td><span class="pill ok">Activo</span></td></tr>
+<tr><td>PM-032</td><td>Jabón líquido</td><td>Limpieza</td><td>0</td><td>S/ 7.90</td><td><span class="pill bad">Agotado</span></td></tr>
+</tbody></table>
+</div>
+</section>
+<div id="standaloneMinimarketLog" class="battle-log" style="display:none; margin-top:12px;"></div>
+<p class="note">MOCKUP BASADO EN FUNCIONALIDADES DOCUMENTADAS · NO ES UNA CAPTURA REAL</p>
+</div>
+</article>
+
+<!-- 3. POWER BI -->
+<article class="mockup" id="mockup-powerbi">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">PB</div><div><h2>Dashboard de Análisis de Ventas</h2><small>Power BI · Análisis comercial minorista (LBA-0x1D0F)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Rendimiento comercial y métricas DAX</h3><p>Análisis de ventas, ticket promedio, transacciones y clientes recurrentes.</p></div><div class="btns"><button type="button" class="btn ghost" id="btnFilterPowerBIStandalone">Filtro: Año 2026</button><button type="button" class="btn" id="btnRefreshPowerBIStandalone">Actualizar DAX</button></div></div>
+<section class="kpis">
+<div class="kpi"><small>Ventas totales</small><b id="standalonePbSales">S/ 2.4M</b><span id="standalonePbDelta">+12.6% interanual</span></div>
+<div class="kpi cyan"><small>Ticket promedio</small><b>S/ 86.40</b><span>por transacción</span></div>
+<div class="kpi amber"><small>Transacciones</small><b>27,780</b><span>últimos 12 meses</span></div>
+<div class="kpi red"><small>Clientes recurrentes</small><b>38%</b><span>del total de clientes</span></div>
+</section>
+<section class="grid">
+<div class="card"><h4>Ventas mensuales <span>· Comparativa anual</span></h4><div class="bars"><div class="bar"><i style="height:48%"></i><span>Ene</span></div><div class="bar"><i style="height:62%"></i><span>Feb</span></div><div class="bar"><i style="height:55%"></i><span>Mar</span></div><div class="bar"><i style="height:78%"></i><span>Abr</span></div><div class="bar"><i style="height:91%"></i><span>May</span></div><div class="bar"><i style="height:68%"></i><span>Jun</span></div></div></div>
+<div class="card"><h4>Ventas por categoría <span>· Participación</span></h4><div class="donut"><div>Distribución<br>de ventas</div></div><div class="legend"><div><span><i class="dot" style="background:var(--green)"></i>Tecnología</span><b>38%</b></div><div><span><i class="dot" style="background:var(--cyan)"></i>Hogar</span><b>27%</b></div><div><span><i class="dot" style="background:var(--amber)"></i>Oficina</span><b>21%</b></div><div><span><i class="dot" style="background:#31536b"></i>Otros</span><b>14%</b></div></div></div>
+</section>
+<div id="standalonePowerbiLog" class="battle-log" style="display:none; margin-top:12px;"></div>
+<p class="note">MOCKUP BASADO EN KPIs Y MODELO DE DATOS DOCUMENTADOS · NO ES UNA CAPTURA REAL</p>
+</div>
+</article>
+
+<!-- 4. MINIJUEGO RPG -->
+<article class="mockup" id="mockup-rpg">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">RPG</div><div><h2>Mini Aventura RPG v2</h2><small>C++20 · Raylib 5.5 · Combate por turnos (LBA-0x4A1E)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Combate por turnos interactivo</h3><p>Exploración 2D, selección de héroe, NPCs, progresión y combate reactivo.</p></div><div class="btns"><button type="button" class="btn ghost" id="standaloneRpgReset">Reiniciar Duelo</button></div></div>
+<div class="game">
+<div class="arena">
+<div class="hp left"><small id="standaloneHeroLabel">GUERRERO · Nivel 4 [78/100 HP]</small><div class="track"><div id="standaloneHeroHpFill" class="fill" style="width:78%"></div></div></div>
+<div class="hp right"><small id="standaloneEnemyLabel">GOBLIN DEL BOSQUE [42/100 HP]</small><div class="track"><div id="standaloneEnemyHpFill" class="fill enemy-fill" style="width:42%"></div></div></div>
+<div class="hero" id="standaloneHeroSprite">🛡️</div>
+<div class="enemy" id="standaloneEnemySprite">👹</div>
+<div class="ground"></div>
+</div>
+<div id="standaloneRpgBattleLog" class="battle-log">
+  <span>&gt; Tu turno. Selecciona una acción de combate.</span>
+  <span id="standaloneTurnBadge" style="color:var(--green)">TURNO 1</span>
+</div>
+<div class="combat">
+<button type="button" id="btnAtk">⚔️ Atacar</button>
+<button type="button" id="btnHvy">💥 Golpe Fuerte</button>
+<button type="button" id="btnPot">🧪 Poción</button>
+<button type="button" id="btnEsc">🏃 Huir</button>
+</div>
+</div>
+<p class="note">MOCKUP ILUSTRATIVO · BASADO EN MECÁNICAS DE C++ DOCUMENTADAS EN REPOSITORIO</p>
+</div>
+</article>
+
+<!-- 5. SUMAQ GYM -->
+<article class="mockup" id="mockup-sumaq">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">SG</div><div><h2>Sumaq Gym Pro</h2><small>Gestión Fitness · TypeScript Estricto (LBA-0x7F2A)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Control de membresías y atletas</h3><p>Planes de suscripción con contratos de datos tipados en TypeScript.</p></div><div class="btns"><button type="button" class="btn" id="btnSumaqReg">+ Nuevo Socio</button></div></div>
+<section class="kpis">
+<div class="kpi"><small>Socios activos</small><b id="sumaqKpiSocios">342</b><span>+14 nuevos este mes</span></div>
+<div class="kpi cyan"><small>Asistencias hoy</small><b>84</b><span>Aforo en sala: 68%</span></div>
+<div class="kpi amber"><small>Por vencer</small><b>12</b><span>Recordatorios enviados</span></div>
+<div class="kpi red"><small>Ingresos mes</small><b>S/ 14,800</b><span>Meta alcanzada 92%</span></div>
+</section>
+<section class="card">
+<h4>Planes de entrenamiento <span>· Selección interactiva</span></h4>
+<div class="gym-plans">
+<div class="gym-plan active" id="sumaqPlan1"><div><b>Black Pass</b></div><div class="gym-price">S/ 120 / mes</div><small style="color:var(--muted)">Acceso total + Musculación + Spinning</small></div>
+<div class="gym-plan" id="sumaqPlan2"><div><b>Smart Pass</b></div><div class="gym-price">S/ 90 / mes</div><small style="color:var(--muted)">Horario diurno + Sala de máquinas</small></div>
+<div class="gym-plan" id="sumaqPlan3"><div><b>Estudiante UTP</b></div><div class="gym-price">S/ 70 / mes</div><small style="color:var(--muted)">Tarifa universitaria con carné</small></div>
+</div>
+</section>
+<div id="sumaqLogMsg" class="battle-log" style="margin-top:12px;"><span>&gt; Plan seleccionado: <strong>Black Pass (S/ 120.00/mes)</strong>. Contrato TypeScript verificado.</span></div>
+<p class="note">MOCKUP ILUSTRATIVO · BASADO EN INTERFACES DOCUMENTADAS EN EL REPOSITORIO</p>
+</div>
+</article>
+
+<!-- 6. ÓPTICA RENZO LENS -->
+<article class="mockup" id="mockup-optica">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">RL</div><div><h2>Óptica Renzo Lens</h2><small>Catálogo & Cotizador Oftálmico · JavaScript Nativo (LBA-0x9B01)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Cotizador de fórmulas refractivas</h3><p>Selección de monturas y cálculo dinámico de presupuestos de lunas.</p></div></div>
+<section class="kpis">
+<div class="kpi"><small>Monturas catálogo</small><b>215</b><span>Colección activa 2026</span></div>
+<div class="kpi cyan"><small>Presupuestos</small><b>1,420</b><span>Generados este mes</span></div>
+<div class="kpi amber"><small>Filtro Blue</small><b>76%</b><span>Preferencia de clientes</span></div>
+<div class="kpi red"><small>Custodia</small><b>Privado</b><span>Proyecto de cliente</span></div>
+</section>
+<section class="card">
+<h4>Tratamiento de lunas graduadas <span>· Calculador reactivo</span></h4>
+<div class="optica-grid">
+<div class="optica-card active" id="opticaCard1"><div><b>Antirreflejo UV</b></div><div style="font-family:ui-monospace,monospace; color:var(--cyan); margin:4px 0;">S/ 240.00</div><small style="color:var(--muted)">Orgánicas estándar</small></div>
+<div class="optica-card" id="opticaCard2"><div><b>Blue Defense</b></div><div style="font-family:ui-monospace,monospace; color:var(--cyan); margin:4px 0;">S/ 290.00</div><small style="color:var(--muted)">Protección pantallas</small></div>
+<div class="optica-card" id="opticaCard3"><div><b>Fotocromático</b></div><div style="font-family:ui-monospace,monospace; color:var(--cyan); margin:4px 0;">S/ 360.00</div><small style="color:var(--muted)">Oscurecimiento solar</small></div>
+</div>
+</section>
+<div id="opticaLogMsg" class="battle-log" style="margin-top:12px;"><span>&gt; Configuración: Montura Titanio + Antirreflejo UV = <strong>S/ 240.00</strong></span></div>
+<p class="note">MOCKUP ILUSTRATIVO · CASO DE ESTUDIO TÉCNICO COMERCIAL</p>
+</div>
+</article>
+
+<!-- 7. MUSIKEROS -->
+<article class="mockup" id="mockup-musikeros">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">MK</div><div><h2>Los Musikeros Oficial</h2><small>Plataforma Web en Producción Netlify (LBA-0x83B4)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Presencia digital de alto rendimiento</h3><p>Sitio web optimizado con CDN global y reproductor de repertorio en producción.</p></div><div class="btns"><a href="https://musikeros.netlify.app" target="_blank" rel="noopener noreferrer" class="btn">Visitar Sitio en Vivo ↗</a></div></div>
+<section class="kpis">
+<div class="kpi"><small>Despliegue</small><b>Netlify</b><span>Edge CDN Global</span></div>
+<div class="kpi cyan"><small>Seguridad</small><b>HTTPS</b><span>Certificado SSL Activo</span></div>
+<div class="kpi amber"><small>Frontend</small><b>HTML5/CSS3</b><span>Diseño nativo responsivo</span></div>
+<div class="kpi red"><small>Dominio</small><b>.app</b><span>musikeros.netlify.app</span></div>
+</section>
+<section class="card">
+<h4>Reproductor de repertorio <span>· Simulación de audio</span></h4>
+<div class="musikeros-box">
+<div style="display:flex; align-items:center; gap:10px;">
+<button type="button" class="play-btn" id="btnPlayMusikeros">▶</button>
+<div><div style="font-size:.85rem; font-weight:700; color:#fff;" id="musikerosTrackName">Los Musikeros — Mix Cumbias del Recuerdo</div><small style="color:var(--muted); font-family:ui-monospace,monospace;" id="musikerosTrackDesc">Pausado · Presiona Play para escuchar</small></div>
+</div>
+<div class="eq-bars" id="musikerosEq">
+<div class="eq-col"></div><div class="eq-col"></div><div class="eq-col"></div><div class="eq-col"></div><div class="eq-col"></div>
+</div>
+</div>
+</section>
+<p class="note">MOCKUP ILUSTRATIVO · BASADO EN EL SITIO WEB REAL DESPLEGADO EN PRODUCCIÓN NETLIFY</p>
+</div>
+</article>
+
+<!-- 8. XAVIER JOB AGENT -->
+<article class="mockup" id="mockup-jobagent">
+<div class="scan"></div>
+<header class="top">
+<div class="brand"><div class="logo">JA</div><div><h2>xavier-job-agent</h2><small>Motor de IA & Matching de Empleo Técnico en Python (LBA-0x6E02)</small></div></div>
+<div class="tag">MOCKUP ILUSTRATIVO</div>
+</header>
+<div class="body">
+<div class="head"><div><h3>Análisis semántico de ofertas laborales</h3><p>Pipeline NLP en Python para extracción de requisitos y evaluación de afinidad de perfil.</p></div><div class="btns"><button type="button" class="btn" id="btnSimJobAgent">▶ Simular Análisis NLP</button></div></div>
+<section class="kpis">
+<div class="kpi"><small>Entorno</small><b>Python 3.x</b><span>Motor de análisis</span></div>
+<div class="kpi cyan"><small>Módulo</small><b>NLP</b><span>Extracción de requisitos</span></div>
+<div class="kpi amber"><small>Estado</small><b>Prototipo</b><span>Desarrollo local</span></div>
+<div class="kpi red"><small>Privacidad</small><b>Local</b><span>Sin telemetría externa</span></div>
+</section>
+<section class="card">
+<h4>Consola de análisis semántico <span>· Salida CLI en tiempo real</span></h4>
+<div class="ja-console" id="jaConsoleBox">
+<div>[PROTOTIPO LOCAL] Inicializando pipeline NLP en Python.</div>
+<div style="color:var(--green)">&gt; Ingestando descripción: "Practicante de Soporte TI & Análisis de Datos (Power BI / Python)".</div>
+<div>&gt; Requisitos clave detectados: PC-3000, Power BI / DAX, SQL, Python.</div>
+<div style="color:var(--green)">&gt; Concordancia con CV de Xavier Vásquez: Alta compatibilidad técnica verificada.</div>
+</div>
+</section>
+<p class="note">MOCKUP ILUSTRATIVO · PROTOTIPO EXPERIMENTAL EN DESARROLLO LOCAL</p>
+</div>
+</article>
+
+</div>
+
+<script>
+// Interactividad completa en vista individual para los 8 proyectos
+(function(){
+  // 1. RPG Duelo
+  let heroHp = 78, maxHp = 100, enemyHp = 42, turn = 1, potions = 2, over = false;
+  const hFill = document.getElementById('standaloneHeroHpFill');
+  const eFill = document.getElementById('standaloneEnemyHpFill');
+  const hLabel = document.getElementById('standaloneHeroLabel');
+  const eLabel = document.getElementById('standaloneEnemyLabel');
+  const hSprite = document.getElementById('standaloneHeroSprite');
+  const eSprite = document.getElementById('standaloneEnemySprite');
+  const bLog = document.getElementById('standaloneRpgBattleLog');
+  const tBadge = document.getElementById('standaloneTurnBadge');
+  const btnAtk = document.getElementById('btnAtk');
+  const btnHvy = document.getElementById('btnHvy');
+  const btnPot = document.getElementById('btnPot');
+  const btnEsc = document.getElementById('btnEsc');
+
+  function renderRpg(){
+    hFill.style.width = Math.max(0, Math.min(100, Math.round((heroHp / maxHp) * 100))) + '%';
+    eFill.style.width = Math.max(0, Math.min(100, Math.round((enemyHp / maxHp) * 100))) + '%';
+    hLabel.textContent = `GUERRERO · Nivel 4 [${heroHp}/${maxHp} HP]`;
+    eLabel.textContent = `GOBLIN DEL BOSQUE [${enemyHp}/${maxHp} HP]`;
+    tBadge.textContent = `TURNO ${turn}`;
+  }
+  function setBtns(d){ btnAtk.disabled = d; btnHvy.disabled = d; btnPot.disabled = d; btnEsc.disabled = d; }
+  function msg(txt, col){
+    const s = bLog.querySelector('span:first-child');
+    if(s){ s.textContent = txt; s.style.color = col || ''; }
+  }
+  function enemyTurn(){
+    if(enemyHp <= 0){
+      over = true;
+      msg('🎉 ¡Victoria! Goblin derrotado. +150 EXP.', 'var(--green)');
+      setBtns(true);
+      return;
+    }
+    setBtns(true);
+    setTimeout(()=>{
+      if(over) return;
+      const dmg = Math.floor(Math.random() * 8) + 6;
+      heroHp = Math.max(0, heroHp - dmg);
+      hSprite.classList.add('hit');
+      setTimeout(()=>hSprite.classList.remove('hit'), 350);
+      renderRpg();
+      if(heroHp <= 0){
+        over = true;
+        msg('💀 Fuiste derrotado por el Goblin. Presiona "Reiniciar Duelo".', 'var(--red)');
+        setBtns(true);
+      } else {
+        turn++;
+        renderRpg();
+        msg(`> Goblin contraataca infligiendo ${dmg} pts de daño. Tu turno.`);
+        setBtns(false);
+      }
+    }, 700);
+  }
+
+  btnAtk?.addEventListener('click', ()=>{
+    if(over) return;
+    const dmg = Math.floor(Math.random() * 7) + 12;
+    enemyHp = Math.max(0, enemyHp - dmg);
+    eSprite.classList.add('hit');
+    setTimeout(()=>eSprite.classList.remove('hit'), 350);
+    renderRpg();
+    msg(`> ¡Golpeas al Goblin causando ${dmg} de daño!`);
+    enemyTurn();
+  });
+
+  btnHvy?.addEventListener('click', ()=>{
+    if(over) return;
+    if(Math.random() > 0.25){
+      const dmg = Math.floor(Math.random() * 10) + 24;
+      enemyHp = Math.max(0, enemyHp - dmg);
+      eSprite.classList.add('hit');
+      setTimeout(()=>eSprite.classList.remove('hit'), 350);
+      renderRpg();
+      msg(`> ¡CRÍTICO! Golpe pesado asesta ${dmg} pts de daño.`);
+    } else {
+      msg('> ¡El Golpe Pesado falló! El enemigo esquivó.');
+    }
+    enemyTurn();
+  });
+
+  btnPot?.addEventListener('click', ()=>{
+    if(over) return;
+    if(potions > 0){
+      potions--;
+      heroHp = Math.min(maxHp, heroHp + 30);
+      renderRpg();
+      msg(`> Bebiste una poción: +30 HP curados (${potions} restantes).`);
+      enemyTurn();
+    } else {
+      msg('> No te quedan pociones curativas.');
+    }
+  });
+
+  btnEsc?.addEventListener('click', ()=>{
+    if(over) return;
+    if(Math.random() > 0.5){
+      over = true;
+      msg('💨 Lograste escapar del combate con éxito.');
+      setBtns(true);
+    } else {
+      msg('> No pudiste escapar. El Goblin bloquea la salida.');
+      enemyTurn();
+    }
+  });
+
+  document.getElementById('standaloneRpgReset')?.addEventListener('click', ()=>{
+    heroHp = 78; enemyHp = 42; turn = 1; potions = 2; over = false;
+    setBtns(false);
+    renderRpg();
+    msg('> Duelo reiniciado. Selecciona tu acción.');
+  });
+
+  // 2. Minimarket
+  const sInput = document.getElementById('standaloneSearch');
+  const mTable = document.getElementById('standaloneMinimarketTable');
+  const mLog = document.getElementById('standaloneMinimarketLog');
+  sInput?.addEventListener('input', ()=>{
+    const q = sInput.value.toLowerCase().trim();
+    mTable.querySelectorAll('tbody tr').forEach(r=>{
+      r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  document.getElementById('btnRegisterStandalone')?.addEventListener('click', ()=>{
+    const tb = mTable.querySelector('tbody');
+    const id = `PM-0${tb.children.length + 12}`;
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${id}</td><td>Aceite vegetal 1L</td><td>Abarrotes</td><td>18</td><td>S/ 9.20</td><td><span class="pill ok">Activo</span></td>`;
+    tb.appendChild(row);
+    const kpi = document.getElementById('standaloneTotalKpi');
+    if(kpi) kpi.textContent = parseInt(kpi.textContent, 10) + 1;
+    mLog.style.display = 'flex';
+    mLog.innerHTML = `<span>[MySQL JDBC] Producto registrado con éxito: ${id} - Aceite vegetal 1L</span>`;
+    setTimeout(()=>{ mLog.style.display = 'none'; }, 3500);
+  });
+
+  // 3. Power BI
+  let yr = 2026;
+  const pbFilter = document.getElementById('btnFilterPowerBIStandalone');
+  const pbSales = document.getElementById('standalonePbSales');
+  const pbDelta = document.getElementById('standalonePbDelta');
+  const pbLog = document.getElementById('standalonePowerbiLog');
+  pbFilter?.addEventListener('click', ()=>{
+    yr = yr === 2026 ? 2025 : 2026;
+    pbFilter.textContent = `Filtro: Año ${yr}`;
+    pbSales.textContent = yr === 2026 ? 'S/ 2.4M' : 'S/ 1.9M';
+    pbDelta.textContent = yr === 2026 ? '+12.6% interanual' : 'Periodo base de cálculo';
+  });
+  document.getElementById('btnRefreshPowerBIStandalone')?.addEventListener('click', ()=>{
+    pbLog.style.display = 'flex';
+    pbLog.innerHTML = `<span>[Power Query ETL] Modelo dimensional recargado con éxito. Modelo estrella y medidas DAX verificadas.</span>`;
+    setTimeout(()=>{ pbLog.style.display = 'none'; }, 3500);
+  });
+
+  // 4. Escolar
+  const escLog = document.getElementById('standaloneEscolarLog');
+  document.getElementById('btnExportStandalone')?.addEventListener('click', ()=>{
+    escLog.style.display = 'flex';
+    escLog.innerHTML = `<span>[Exportación] Reporte académico consolidado generado en formato XLS/PDF.</span>`;
+    setTimeout(()=>{ escLog.style.display = 'none'; }, 3500);
+  });
+  document.getElementById('btnNewRecordStandalone')?.addEventListener('click', ()=>{
+    escLog.style.display = 'flex';
+    escLog.innerHTML = `<span>[Formulario] Apertura de ficha de matrícula para el periodo 2026-I.</span>`;
+    setTimeout(()=>{ escLog.style.display = 'none'; }, 3500);
+  });
+
+  // 5. Sumaq Gym
+  const sumaqPlans = [
+    { el: document.getElementById('sumaqPlan1'), name: 'Black Pass', price: 'S/ 120.00/mes' },
+    { el: document.getElementById('sumaqPlan2'), name: 'Smart Pass', price: 'S/ 90.00/mes' },
+    { el: document.getElementById('sumaqPlan3'), name: 'Estudiante UTP', price: 'S/ 70.00/mes' }
+  ];
+  const sumaqMsg = document.querySelector('#sumaqLogMsg span');
+  sumaqPlans.forEach(p => {
+    p.el?.addEventListener('click', ()=>{
+      sumaqPlans.forEach(x => x.el?.classList.remove('active'));
+      p.el?.classList.add('active');
+      if(sumaqMsg) sumaqMsg.innerHTML = `&gt; Plan seleccionado: <strong>${p.name} (${p.price})</strong>. Contrato TypeScript verificado.`;
+    });
+  });
+  document.getElementById('btnSumaqReg')?.addEventListener('click', ()=>{
+    const k = document.getElementById('sumaqKpiSocios');
+    if(k) k.textContent = parseInt(k.textContent, 10) + 1;
+    if(sumaqMsg) sumaqMsg.innerHTML = `&gt; [TypeScript] Nuevo socio registrado. Total activos: <strong>${k?.textContent}</strong>.`;
+  });
+
+  // 6. Óptica
+  const opticaCards = [
+    { el: document.getElementById('opticaCard1'), name: 'Antirreflejo UV', price: '240.00' },
+    { el: document.getElementById('opticaCard2'), name: 'Blue Defense', price: '290.00' },
+    { el: document.getElementById('opticaCard3'), name: 'Fotocromático', price: '360.00' }
+  ];
+  const opticaMsg = document.querySelector('#opticaLogMsg span');
+  opticaCards.forEach(c => {
+    c.el?.addEventListener('click', ()=>{
+      opticaCards.forEach(x => x.el?.classList.remove('active'));
+      c.el?.classList.add('active');
+      if(opticaMsg) opticaMsg.innerHTML = `&gt; Configuración: Montura Titanio + ${c.name} = <strong>S/ ${c.price}</strong>`;
+    });
+  });
+
+  // 7. Musikeros
+  const btnPlay = document.getElementById('btnPlayMusikeros');
+  const trackDesc = document.getElementById('musikerosTrackDesc');
+  const eqBars = document.querySelectorAll('#musikerosEq .eq-col');
+  let isPlaying = false;
+  btnPlay?.addEventListener('click', ()=>{
+    isPlaying = !isPlaying;
+    if(isPlaying){
+      btnPlay.textContent = '⏸';
+      if(trackDesc) trackDesc.textContent = 'En reproducción [3:24 / 4:18] · 320 kbps High Quality';
+      eqBars.forEach(b => b.style.animationPlayState = 'running');
+    } else {
+      btnPlay.textContent = '▶';
+      if(trackDesc) trackDesc.textContent = 'Pausado · Presiona Play para escuchar';
+      eqBars.forEach(b => b.style.animationPlayState = 'paused');
+    }
+  });
+
+  // 8. Job Agent
+  const btnSimJA = document.getElementById('btnSimJobAgent');
+  const jaBox = document.getElementById('jaConsoleBox');
+  btnSimJA?.addEventListener('click', ()=>{
+    const l = document.createElement('div');
+    l.style.color = 'var(--green)';
+    l.textContent = `> [${new Date().toLocaleTimeString()}] Vacante TI analizada: "Analista de Datos Junior". Concordancia: Alta afinidad técnica.`;
+    jaBox.appendChild(l);
+    jaBox.scrollTop = jaBox.scrollHeight;
+  });
+})();
+</script>
+
+</body>
+</html>
