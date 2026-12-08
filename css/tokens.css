@@ -1,86 +1,339 @@
 /**
  * TOKENS.CSS
- * Sistema de diseño centralizado - "Centro de Recuperación de Datos"
+ * Sistema de diseño dual editorial:
+ * - Modo Claro (por defecto): Slate / Piedra suave (#DCE2EA, #EEF2F6, #F4F6F9, #0F172A)
+ *   + Sidebar oscuro grafito (#14151A) + Acento Naranja Internacional (#FF4F17)
+ * - Modo Oscuro ([data-theme="dark"]): Púrpura Noche (#120F1D, #100D1A, #1B172A, #F5F3FF, #A79FC2)
+ *   + Acentos Violeta Eléctrico (#8B5CF6) & Coral (#FB7185)
  * Xavier Estefano Vásquez Yataco | Portafolio Profesional
  */
 
-:root {
-  /* Paleta Base - Oscuro Forense */
-  --bg-core: #07090e;
-  --bg-surface: #0c111a;
-  --bg-surface-elevated: #111825;
-  --bg-surface-overlay: rgba(12, 17, 26, 0.85);
-  --border-dim: #1a2333;
-  --border-mid: #25334a;
-  --border-focus: #00f0ff;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
 
-  /* Color de Acento Único: Cian Forense de Alta Visibilidad */
-  --accent: #00f0ff;
-  --accent-rgb: 0, 240, 255;
-  --accent-hover: #38f4ff;
-  --accent-muted: rgba(0, 240, 255, 0.12);
-  --accent-glow: 0 0 20px rgba(0, 240, 255, 0.35);
-  --accent-glow-sm: 0 0 8px rgba(0, 240, 255, 0.25);
+  /* ========================================
+     MODO CLARO — SLATE / PIEDRA SUAVE (SIN BLANCO PLANO)
+     ======================================== */
+  --bg-paper: #DCE2EA;
+  --bg-dot: rgba(15, 23, 42, 0.065);
+  --bg-surface: #EEF2F6;
+  --bg-surface-soft: #F4F6F9;
+  --bg-surface-muted: #E3E9F1;
+  --bg-chip: #F8FAFC;
+  --bg-filter-bar: rgba(238, 242, 246, 0.94);
 
-  /* Estados de Integridad */
-  --status-active: #00f0ff;
-  --status-active-bg: rgba(0, 240, 255, 0.1);
-  --status-recovered: #10b981;
-  --status-recovered-bg: rgba(16, 185, 129, 0.12);
-  --status-warning: #f59e0b;
-  --status-warning-bg: rgba(245, 158, 11, 0.12);
-  --status-bad: #ef4444;
-  --status-bad-bg: rgba(239, 68, 68, 0.15);
+  /* Sidebar grafito contrastado en Modo Claro */
+  --bg-sidebar: #14151A;
+  --bg-sidebar-card: #1E2028;
+  --bg-sidebar-card-hover: #262933;
+  --border-sidebar: rgba(255, 255, 255, 0.1);
+  --sidebar-active-bg: rgba(255, 79, 23, 0.16);
+  --sidebar-active-border: rgba(255, 79, 23, 0.45);
+  --sidebar-active-accent: #FF4F17;
 
-  /* Texto y Contraste WCAG AA */
-  --text-primary: #f0f4f8;
-  --text-secondary: #94a3b8;
-  --text-muted: #627288;
-  --text-inverse: #07090e;
+  /* Contraste puntual: Negro Grafito (KPI central destacado y botones ink) */
+  --bg-ink: #14151A;
+  --bg-ink-hover: #232630;
+  --bg-ink-soft: #1E2028;
+  --bg-kpi-featured: #14151A;
+  --border-kpi-featured: #2A2D38;
+  --kpi-featured-value: #FF6B3D;
+  --kpi-featured-sub: #C5CBD6;
+  --kpi-featured-glare: rgba(255, 79, 23, 0.24);
 
-  /* Tipografías */
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, Monaco, monospace;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Cantarell, sans-serif;
+  /* Bordes arquitectónicos Slate */
+  --border-hairline: #C3CEDB;
+  --border-strong: #A6B5C8;
+  --border-ink: rgba(15, 23, 42, 0.16);
 
-  /* Espaciados */
-  --space-2xs: 0.25rem; /* 4px */
-  --space-xs:  0.5rem;  /* 8px */
-  --space-sm:  0.75rem; /* 12px */
-  --space-md:  1rem;    /* 16px */
-  --space-lg:  1.5rem;  /* 24px */
-  --space-xl:  2rem;    /* 32px */
-  --space-2xl: 3rem;    /* 48px */
-  --space-3xl: 4.5rem;  /* 72px */
+  /* Tipografía de alto contraste (WCAG AA/AAA) */
+  --text-ink: #0F172A;
+  --text-graphite: #334155;
+  --text-muted: #475569;
+  --text-on-ink: #F4F6F9;
+  --text-on-ink-muted: #A6AEBF;
+  --sidebar-label: #9CA5B8;
+  --sidebar-nav-text: #C4CBD8;
 
-  /* Radios de Borde */
-  --radius-xs: 3px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* Acento principal: Naranja Internacional (#FF4F17) */
+  --accent: #FF4F17;
+  --accent-secondary: #FF4F17;
+  --accent-rgb: 255, 79, 23;
+  --accent-solid: #FF4F17;
+  --accent-solid-hover: #E04312;
+  --accent-hover: #E04312;
+  --accent-on-ink: #FF6B3D;
+  --accent-text: #B83207;
+  --accent-soft: rgba(255, 79, 23, 0.1);
+  --accent-border: rgba(212, 57, 8, 0.34);
+
+  /* Botón CV principal en Modo Claro (#FF4F17) */
+  --cv-btn-bg: #FF4F17;
+  --cv-btn-bg-hover: #E04312;
+  --cv-btn-border: #FF4F17;
+
+  /* Código de color controlado por especialidad (Modo Claro) */
+  --spec-datos: #FF4F17;
+  --spec-datos-solid: #C83407;
+  --spec-datos-text: #B83207;
+  --spec-datos-soft: rgba(255, 79, 23, 0.09);
+  --spec-datos-border: rgba(212, 57, 8, 0.32);
+
+  --spec-software: #2563EB;
+  --spec-software-solid: #1D4ED8;
+  --spec-software-text: #1D4ED8;
+  --spec-software-soft: rgba(37, 99, 235, 0.09);
+  --spec-software-border: rgba(37, 99, 235, 0.3);
+
+  --spec-forense: #059669;
+  --spec-forense-solid: #047857;
+  --spec-forense-text: #046C4E;
+  --spec-forense-soft: rgba(5, 150, 105, 0.09);
+  --spec-forense-border: rgba(5, 150, 105, 0.3);
+
+  --spec-cloud: #4F46E5;
+  --spec-cloud-solid: #4338CA;
+  --spec-cloud-text: #4338CA;
+  --spec-cloud-soft: rgba(79, 70, 229, 0.09);
+  --spec-cloud-border: rgba(79, 70, 229, 0.3);
+
+  --spec-idiomas: #0F766E;
+  --spec-idiomas-solid: #0F766E;
+  --spec-idiomas-text: #115E59;
+  --spec-idiomas-soft: rgba(15, 118, 110, 0.09);
+  --spec-idiomas-border: rgba(15, 118, 110, 0.3);
+
+  /* Superficies oscuras de back-face, drawer header y ventanas */
+  --bg-dark-panel: #14151A;
+  --bg-window-frame: #13151B;
+  --bg-window-chrome: #1C1F28;
+  --scrollbar-thumb: #B2BFCE;
+  --scrollbar-thumb-hover: #8E9EB3;
+
+  /* ========================================
+     TIPOGRAFÍA EDITORIAL
+     ======================================== */
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+
+  /* ========================================
+     ESPACIADO & LAYOUT
+     ======================================== */
+  --sidebar-width: 280px;
+  --sidebar-rail-width: 72px;
+  --sidebar-current-width: var(--sidebar-width);
+  --mobile-header-height: 62px;
+  --section-gap: 1.2rem;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.45rem;
+  --space-xl: 1.9rem;
+
+  /* Radios contenidos (estética editorial) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
 
-  /* Transiciones y Sombras */
-  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Sombras editoriales con offset y difusión suave */
+  --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.05), 0 12px 28px -18px rgba(15, 23, 42, 0.15);
+  --shadow-hover: 0 8px 18px -6px rgba(15, 23, 42, 0.1), 0 18px 34px -18px rgba(15, 23, 42, 0.18);
+  --shadow-ink: 0 14px 32px -12px rgba(15, 23, 42, 0.38);
+  --shadow-modal: 0 28px 64px -20px rgba(15, 23, 42, 0.36);
 
-  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-  --shadow-elevation: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
-
-  /* Layout */
-  --container-max: 1200px;
-  --header-height: 68px;
+  /* Curvas de transición fluidas */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.18s var(--ease-editorial);
+  --transition-base: 0.28s var(--ease-editorial);
+  --transition-slow: 0.42s var(--ease-editorial);
 }
 
-/* Soporte para modo de movimiento reducido */
+/* ========================================
+   MODO OSCURO — PÚRPURA NOCHE, VIOLETA & CORAL
+   ======================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-paper: #120F1D;
+  --bg-dot: rgba(167, 159, 194, 0.09);
+  --bg-surface: #1B172A;
+  --bg-surface-soft: #221D36;
+  --bg-surface-muted: #2A2442;
+  --bg-chip: #251F3B;
+  --bg-filter-bar: rgba(27, 23, 42, 0.94);
+
+  /* Sidebar Púrpura Noche (#100D1A, borde #2F2847) */
+  --bg-sidebar: #100D1A;
+  --bg-sidebar-card: #1A152B;
+  --bg-sidebar-card-hover: #231C3A;
+  --border-sidebar: #2F2847;
+  --sidebar-active-bg: rgba(139, 92, 246, 0.18);
+  --sidebar-active-border: rgba(139, 92, 246, 0.55);
+  --sidebar-active-accent: #8B5CF6;
+
+  /* Superficies oscuras profundas y KPI central destacado */
+  --bg-ink: #7C3AED;
+  --bg-ink-hover: #6D28D9;
+  --bg-ink-soft: #231C3A;
+  --bg-kpi-featured: #0D0A17;
+  --border-kpi-featured: #3E3361;
+  --kpi-featured-value: #FB7185;
+  --kpi-featured-sub: #C7C0DE;
+  --kpi-featured-glare: rgba(251, 113, 133, 0.22);
+
+  /* Bordes Púrpura Noche */
+  --border-hairline: #2F2847;
+  --border-strong: #463C68;
+  --border-ink: rgba(245, 243, 255, 0.14);
+
+  /* Tipografía de alto contraste sobre Púrpura Noche */
+  --text-ink: #F5F3FF;
+  --text-graphite: #C7C0DE;
+  --text-muted: #A79FC2;
+  --text-on-ink: #F5F3FF;
+  --text-on-ink-muted: #A79FC2;
+  --sidebar-label: #A79FC2;
+  --sidebar-nav-text: #D3CCE8;
+
+  /* Acentos: Violeta Eléctrico (#8B5CF6) + Coral (#FB7185) */
+  --accent: #8B5CF6;
+  --accent-secondary: #FB7185;
+  --accent-rgb: 139, 92, 246;
+  --accent-solid: #7C3AED;
+  --accent-solid-hover: #6D28D9;
+  --accent-hover: #6D28D9;
+  --accent-on-ink: #FB7185;
+  --accent-text: #FDA4AF;
+  --accent-soft: rgba(251, 113, 133, 0.14);
+  --accent-border: rgba(251, 113, 133, 0.38);
+
+  /* Botón CV principal en Modo Oscuro: degradado #8B5CF6 -> #FB7185 */
+  --cv-btn-bg: linear-gradient(135deg, #8B5CF6 0%, #FB7185 100%);
+  --cv-btn-bg-hover: linear-gradient(135deg, #7C3AED 0%, #F43F5E 100%);
+  --cv-btn-border: rgba(251, 113, 133, 0.5);
+
+  /* Código de color controlado por especialidad (luminous AA/AAA en Oscuro) */
+  --spec-datos: #FB7185;
+  --spec-datos-solid: #E11D48;
+  --spec-datos-text: #FDA4AF;
+  --spec-datos-soft: rgba(251, 113, 133, 0.12);
+  --spec-datos-border: rgba(251, 113, 133, 0.34);
+
+  --spec-software: #60A5FA;
+  --spec-software-solid: #2563EB;
+  --spec-software-text: #93C5FD;
+  --spec-software-soft: rgba(96, 165, 250, 0.12);
+  --spec-software-border: rgba(96, 165, 250, 0.34);
+
+  --spec-forense: #34D399;
+  --spec-forense-solid: #047857;
+  --spec-forense-text: #6EE7B7;
+  --spec-forense-soft: rgba(52, 211, 153, 0.12);
+  --spec-forense-border: rgba(52, 211, 153, 0.34);
+
+  --spec-cloud: #A78BFA;
+  --spec-cloud-solid: #7C3AED;
+  --spec-cloud-text: #C4B5FD;
+  --spec-cloud-soft: rgba(139, 92, 246, 0.14);
+  --spec-cloud-border: rgba(139, 92, 246, 0.38);
+
+  --spec-idiomas: #2DD4BF;
+  --spec-idiomas-solid: #0F766E;
+  --spec-idiomas-text: #5EEAD4;
+  --spec-idiomas-soft: rgba(45, 212, 191, 0.12);
+  --spec-idiomas-border: rgba(45, 212, 191, 0.34);
+
+  /* Superficies oscuras de back-face, drawer header y ventanas */
+  --bg-dark-panel: #0E0B18;
+  --bg-window-frame: #0D0A16;
+  --bg-window-chrome: #161224;
+  --scrollbar-thumb: #3B325B;
+  --scrollbar-thumb-hover: #53477E;
+
+  /* Sombras profundas para modo oscuro */
+  --shadow-card: 0 4px 12px rgba(4, 3, 10, 0.36), 0 14px 32px -18px rgba(4, 3, 10, 0.55);
+  --shadow-hover: 0 10px 24px -6px rgba(4, 3, 10, 0.5), 0 18px 36px -16px rgba(4, 3, 10, 0.62);
+  --shadow-ink: 0 16px 36px -12px rgba(4, 3, 10, 0.68);
+  --shadow-modal: 0 28px 68px -18px rgba(4, 3, 10, 0.78);
+}
+
+/* Transición limpia y breve al alternar Modo Claro <-> Modo Oscuro */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .sidebar,
+html.theme-transitioning .mobile-header,
+html.theme-transitioning .bento-card,
+html.theme-transitioning .filter-bar,
+html.theme-transitioning .editorial-footer,
+html.theme-transitioning .kpi-tile,
+html.theme-transitioning .stack-group-card,
+html.theme-transitioning .stack-chip,
+html.theme-transitioning .exp-item,
+html.theme-transitioning .contact-tile,
+html.theme-transitioning .project-window-card,
+html.theme-transitioning .cert-face,
+html.theme-transitioning .arch-drawer,
+html.theme-transitioning .modal-panel {
+  transition:
+    background-color 0.28s var(--ease-editorial),
+    border-color 0.28s var(--ease-editorial),
+    color 0.24s var(--ease-editorial),
+    box-shadow 0.28s var(--ease-editorial) !important;
+}
+
+/* ========================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO (PRESERVA FEEDBACK DE ESTADO)
+   ======================================== */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sidebar-cv-btn::before,
+  .sidebar-cv-btn::after,
+  .studio3d-callout-pulse::after,
+  .jarvis-eq span,
+  .ambient-eq span {
+    animation: none !important;
+  }
+
+  .view-panel.is-active,
+  .sidebar.is-open,
+  .studio3d-subtitle-card,
+  .cv-check-pop {
+    animation: none !important;
+  }
+
+  .btn:hover,
+  .btn:active,
+  .sidebar-cv-btn:hover,
+  .sidebar-action-card:hover,
+  .sidebar-email-card:hover,
+  .pillar-chip:hover,
+  .stack-chip:hover,
+  .stack-pill:hover,
+  .project-window-card:hover,
+  .project-window-card:hover .app-window-frame,
+  .cert-preview:hover .cert-preview-img,
+  .cert-preview:hover .cert-editorial-fallback,
+  a.contact-tile:hover {
+    transform: none !important;
+  }
+
+  .arch-drawer,
+  .modal-panel,
+  .exp-panel,
+  .cert-flip-inner,
+  .toast,
+  .app-shell,
+  .sidebar,
+  .dashboard-main {
+    transition-duration: 0.12s !important;
   }
 }

@@ -1,267 +1,206 @@
 [
   {
-    "id": "sistema-gestion-escolar",
-    "name": "sistema-gestion-escolar",
-    "sectorId": "LBA-0x5C19",
-    "title": "Sistema de Gestión Escolar - Colegio Andino",
-    "category": "Desarrollo web",
-    "categorySlug": "web",
-    "technologies": ["Java", "JavaScript", "MySQL", "HTML/CSS"],
-    "status": "Finalizado",
-    "statusBadge": "FINALIZADO",
-    "techAnimText": "Integridad verificada",
-    "mockupId": "mockup-escolar",
-    "mockupNote": "Mockup ilustrativo",
-    "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/sistema-gestion-escolar",
-    "liveUrl": null,
-    "isPrivate": false,
-    "shortDescription": "Plataforma administrativa integral para control de matrículas, actas de notas y tesorería escolar.",
-    "description": "Sistema web multi-rol orientado a la gestión académica y administrativa escolar. Centraliza matrículas, control de pagos por tesorería, registro de evaluaciones por docentes y generación de libretas de calificaciones con trazabilidad garantizada.",
-    "problem": "Pérdida de trazabilidad en actas de notas en papel, inconsistencias en el seguimiento de pagos de pensiones y demoras críticas al consolidar reportes pedagógicos trimestrales.",
-    "solution": "Arquitectura web con autenticación multi-rol (Administrador, Docente, Tutor), validaciones de rango en servidor y persistencia estructurada para emisión rápida de certificados.",
-    "keyFeatures": [
-      "Dashboard administrativo con KPIs de matrículas y recaudación en tiempo real",
-      "Gestión de calificaciones por periodo con validación estricta de notas oficiales",
-      "Módulo de tesorería para control de pagos pendientes, vencidos y conciliación",
-      "Reportes consolidados y exportación de actas académicas"
-    ],
-    "personalRole": "Diseño de la arquitectura del sistema, modelado de la base de datos relacional, implementación del backend y frontend de los paneles administrativos.",
-    "metrics": {
-      "arquitectura": "MVC Web / Multi-rol",
-      "persistencia": "Relacional MySQL",
-      "auditoria": "Trazabilidad Académica"
-    }
-  },
-  {
-    "id": "MinimarketInventario",
-    "name": "MinimarketInventario",
-    "sectorId": "LBA-0x2E8D",
-    "title": "Sistema de Inventario para Minimarket La Esquina",
-    "category": "Java",
-    "categorySlug": "java",
-    "technologies": ["Java", "MySQL"],
-    "status": "Finalizado",
-    "statusBadge": "FINALIZADO",
-    "techAnimText": "Integridad verificada",
-    "mockupId": "mockup-minimarket",
-    "mockupNote": "Mockup ilustrativo",
-    "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/MinimarketInventario",
-    "liveUrl": null,
-    "isPrivate": false,
-    "shortDescription": "Software de escritorio en Java SE con arquitectura MVC y base relacional MySQL para control de stock.",
-    "description": "Aplicación de escritorio desarrollada bajo el patrón de arquitectura Modelo-Vista-Controlador (MVC) en Java SE. Permite el control estricto de existencias, cálculo automático de valorización de inventario y alertas tempranas de reposición.",
-    "problem": "Discrepancias frecuentes entre el inventario físico y las ventas registradas, con riesgo de quiebre de stock en productos de alta rotación.",
-    "solution": "Desarrollo de una solución Java conectada a MySQL mediante JDBC con transacciones ACID, validación de entradas numéricas contra manipulación indebida y filtros de kardex.",
-    "keyFeatures": [
-      "CRUD completo de productos con asignación de códigos y categorías",
-      "Alertas automatizadas ante umbral de stock bajo o agotado",
-      "Cálculo en tiempo real del valor total del inventario y márgenes comerciales",
-      "Filtros de búsqueda reactiva por código de producto o nombre"
-    ],
-    "personalRole": "Desarrollo integral de la aplicación: arquitectura MVC, conexión transaccional JDBC a MySQL, interfaz gráfica Swing y algoritmos de validación de existencias.",
-    "metrics": {
-      "patron": "MVC (Modelo-Vista-Controlador)",
-      "conexion": "JDBC Transaccional MySQL",
-      "interfaz": "Java Desktop (Swing)"
-    }
-  },
-  {
-    "id": "Proyecto-PowerBI",
-    "name": "Proyecto-PowerBI",
-    "sectorId": "LBA-0x1D0F",
-    "title": "Dashboard de Análisis de Ventas & Business Intelligence",
-    "category": "Análisis de datos",
-    "categorySlug": "datos",
-    "technologies": ["Power BI", "Python"],
-    "status": "Finalizado",
-    "statusBadge": "FINALIZADO",
-    "techAnimText": "Integridad verificada",
-    "mockupId": "mockup-powerbi",
-    "mockupNote": "Mockup ilustrativo",
+    "id": "proyecto-powerbi",
+    "title": "Dashboard de Análisis de Ventas | Power BI",
+    "category": "datos",
+    "categoryLabel": "Análisis de Datos (BI)",
+    "badge": "POWER BI · DAX",
+    "badgeTone": "datos",
+    "windowTitle": "powerbi://ventas-dashboard.pbix",
+    "previewType": "powerbi",
+    "shortDescription": "Dashboard ejecutivo interactivo construido desde un dataset transaccional con pipeline ETL en Power Query, modelo dimensional en estrella y medidas DAX para KPIs comerciales.",
+    "stack": ["Power BI", "Power Query (ETL)", "DAX", "Modelo Estrella"],
     "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/Proyecto-PowerBI",
-    "liveUrl": null,
-    "isPrivate": false,
-    "shortDescription": "Solución analítica comercial: pipeline ETL con Power Query, modelo estrella y formulación DAX de KPIs.",
-    "description": "Proyecto de Business Intelligence enfocado en el sector minorista comercial. Integra la extracción y limpieza de datos desestructurados con Power Query, diseño de un modelo dimensional en estrella y formulación de métricas avanzadas en DAX.",
-    "problem": "Incapacidad para identificar clientes recurrentes, evolución del ticket promedio y rentabilidad por categorías a partir de hojas de cálculo dispersas.",
-    "solution": "Construcción de un modelo dimensional robusto (tabla de hechos de ventas y dimensiones de cliente, producto y fecha) con medidas dinámicas e inteligencia de tiempo.",
-    "keyFeatures": [
-      "Cálculo de ventas totales, transacciones y ticket promedio en DAX",
-      "Análisis de estacionalidad mensual y comparativas interanuales (YoY)",
-      "Distribución de ventas por categorías y tasa de retención de clientes",
-      "Filtros dinámicos interactivos por año, canal y segmento comercial"
+    "githubLabel": "Ver en GitHub",
+    "demoUrl": null,
+    "architectureFlow": [
+      {
+        "step": "01",
+        "title": "Dataset Ventas",
+        "detail": "Origen de ventas y transacciones comerciales en crudo.",
+        "icon": "database"
+      },
+      {
+        "step": "02",
+        "title": "Power Query",
+        "detail": "ETL: limpieza, normalización, tipado y transformación automatizada.",
+        "icon": "filter"
+      },
+      {
+        "step": "03",
+        "title": "Modelo Estrella",
+        "detail": "Tabla de Hechos + Dimensiones: Cliente, Producto y Fecha.",
+        "icon": "layers"
+      },
+      {
+        "step": "04",
+        "title": "Medidas DAX",
+        "detail": "KPIs ejecutivos: Ventas Totales, Ticket Promedio y Transacciones.",
+        "icon": "chart"
+      }
     ],
-    "personalRole": "Limpieza y transformación de datos en Power Query, diseño del esquema relacional en estrella, codificación de medidas DAX complejas y visualización analítica.",
-    "metrics": {
-      "modelo": "Esquema Estrella",
-      "etl": "Power Query",
-      "kpis": "DAX (Ventas, Ticket Prom., Transacciones)"
+    "caseStudy": {
+      "problem": "Hojas de cálculo dispersas sin estructura analítica que impedían medir la evolución de ventas, el ticket promedio y el comportamiento de clientes.",
+      "solution": "Pipeline ETL completo en Power Query y diseño de un modelo dimensional tipo estrella (tabla de hechos de ventas + dimensiones de cliente, producto y fecha).",
+      "highlights": [
+        "Limpieza, normalización y tipado automatizado con Power Query (ETL).",
+        "Esquema en estrella optimizado para filtros cruzados e inteligencia de tiempo.",
+        "Formulación de medidas DAX para ventas totales, ticket promedio y número de transacciones."
+      ],
+      "result": "Dashboard ejecutivo interactivo enfocado en decisiones comerciales rápidas con trazabilidad completa del dato."
     }
   },
   {
-    "id": "MinijuegoRPG",
-    "name": "MinijuegoRPG",
-    "sectorId": "LBA-0x4A1E",
-    "title": "Minijuego RPG en C++ (Rama mejora-v2)",
-    "category": "Videojuegos",
-    "categorySlug": "juegos",
-    "technologies": ["C++"],
-    "status": "En desarrollo",
-    "statusBadge": "EN DESARROLLO",
-    "techAnimText": "Recuperando datos",
-    "mockupId": "mockup-rpg",
-    "mockupNote": "Mockup ilustrativo",
-    "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/MinijuegoRPG",
-    "branch": "mejora-v2",
-    "liveUrl": null,
-    "isPrivate": false,
-    "shortDescription": "Motor de combate por turnos en C++ aplicando programación orientada a objetos y gestión estricta de memoria.",
-    "description": "Videojuego de rol por turnos estructurado con programación orientada a objetos en C++. En la rama de desarrollo 'mejora-v2' se implementa una refactorización de clases base para héroes y enemigos con cálculo dinámico de estadísticas y control de memoria sin fugas.",
-    "problem": "Acoplamiento excesivo entre lógica de inventario, entidades de combate y ciclo de juego, provocando inestabilidad al agregar nuevos enemigos.",
-    "solution": "Arquitectura desacoplada basada en polimorfismo con clases abstractas puras, punteros inteligentes para evitar memory leaks y cálculo de probabilidad de acierto.",
-    "keyFeatures": [
-      "Jerarquía polimórfica (Clase base Personaje, Guerrero, Goblin)",
-      "Mecánicas de combate: ataque normal, golpe pesado con precisión y pociones",
-      "Gestión de recursos y cálculo determinista de estadísticas de daño",
-      "Bucle de juego con registro secuencial de acciones por turnos"
+    "id": "sistema-gestion-barberia",
+    "title": "Sistema de Gestión para Barbería | Java & MySQL",
+    "category": "software",
+    "categoryLabel": "Software & Web",
+    "badge": "JAVA MVC · MYSQL",
+    "badgeTone": "software",
+    "windowTitle": "java://barberia-mvc.desktop",
+    "previewType": "barberia",
+    "shortDescription": "Aplicación de escritorio bajo arquitectura Modelo-Vista-Controlador (MVC) con operaciones CRUD completas sobre MySQL para gestionar citas, servicios y clientes.",
+    "stack": ["Java (MVC)", "MySQL", "JDBC", "CRUD"],
+    "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/",
+    "githubLabel": "Ver en GitHub",
+    "demoUrl": null,
+    "architectureFlow": [
+      {
+        "step": "01",
+        "title": "Interfaz de Escritorio",
+        "detail": "Vista orientada al operador para agenda y atención diaria.",
+        "icon": "window"
+      },
+      {
+        "step": "02",
+        "title": "Controlador",
+        "detail": "Patrón de diseño MVC con separación estricta de responsabilidades.",
+        "icon": "cpu"
+      },
+      {
+        "step": "03",
+        "title": "Modelo de Negocio",
+        "detail": "Gestión estructurada de citas, servicios, horarios y clientes.",
+        "icon": "layers"
+      },
+      {
+        "step": "04",
+        "title": "MySQL Relacional",
+        "detail": "Operaciones CRUD completas con integridad referencial vía JDBC.",
+        "icon": "database"
+      }
     ],
-    "personalRole": "Arquitectura y desarrollo de la lógica de combate en C++, diseño de clases polimórficas, optimización de uso de memoria y refactorización en rama 'mejora-v2'.",
-    "metrics": {
-      "paradigma": "POO (Herencia y Polimorfismo)",
-      "memoria": "Gestión Estricta STL",
-      "branch": "mejora-v2 (Git)"
+    "caseStudy": {
+      "problem": "Control manual de reservas y fichas de clientes que generaba cruces de horarios, pérdida de historial y demoras en atención.",
+      "solution": "Aplicación de escritorio en Java estructurada con patrón de diseño MVC y persistencia relacional en MySQL para garantizar escalabilidad y orden del código.",
+      "highlights": [
+        "Separación clara de responsabilidades en capas Modelo, Vista y Controlador.",
+        "Operaciones CRUD completas (creación, lectura, actualización y eliminación) sobre citas y clientes.",
+        "Integración relacional con MySQL y validaciones para proteger la integridad de los registros."
+      ],
+      "result": "Sistema escalable, mantenible y confiable para la operación diaria y trazabilidad de atención comercial."
     }
   },
   {
-    "id": "sumaq-gym",
-    "name": "sumaq-gym",
-    "sectorId": "LBA-0x7F2A",
-    "title": "Sumaq Gym - Sistema de Gestión Fitness",
-    "category": "Desarrollo web",
-    "categorySlug": "web",
-    "technologies": ["TypeScript", "JavaScript", "HTML/CSS"],
-    "status": "En desarrollo",
-    "statusBadge": "EN DESARROLLO",
-    "techAnimText": "Recuperando datos",
-    "mockupId": "mockup-sumaq",
-    "mockupNote": "Mockup ilustrativo",
-    "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/sumaq-gym",
-    "liveUrl": null,
-    "isPrivate": false,
-    "shortDescription": "Plataforma web con tipado estricto en TypeScript para control de socios, membresías y agendamiento fitness.",
-    "description": "Aplicación web moderna diseñada para la gestión operativa de gimnasios y centros de acondicionamiento físico. Aprovecha el sistema de tipos de TypeScript para garantizar contratos de datos estrictos en socios, suscripciones y agenda de entrenamientos.",
-    "problem": "Errores recurrentes de tipo y validación al procesar inscripciones, vencimientos de planes y reservas de turnos en sistemas web sin tipado robusto.",
-    "solution": "Desarrollo en TypeScript estructurando interfaces de dominio para miembros, planes (Black Pass, Smart, Estudiante) y turnos, garantizando validación en tiempo de compilación.",
-    "keyFeatures": [
-      "Control de membresías activas, suspendidas y próximas a vencer",
-      "Registro interactivo de asistencias diarias y aforo de salas",
-      "Selector de planes con cotización automática de tarifas",
-      "Interfaces estrictas en TypeScript sin dependencias innecesarias"
-    ],
-    "personalRole": "Definición del modelo de datos tipado en TypeScript, desarrollo de módulos de membresías y maquetación de la interfaz de usuario responsiva.",
-    "metrics": {
-      "lenguaje": "TypeScript Strict",
-      "arquitectura": "Modular Frontend",
-      "branch": "main (GitHub)"
-    }
-  },
-  {
-    "id": "optica-renzo-lens",
-    "name": "optica-renzo-lens",
-    "sectorId": "LBA-0x9B01",
-    "title": "Óptica Renzo Lens - Catálogo y Cotizador Oftálmico",
-    "category": "Desarrollo web",
-    "categorySlug": "web",
-    "technologies": ["JavaScript", "HTML/CSS"],
-    "status": "Finalizado",
-    "statusBadge": "FINALIZADO",
-    "techAnimText": "Integridad verificada",
-    "mockupId": "mockup-optica",
-    "mockupNote": "Mockup ilustrativo",
-    "githubUrl": null,
-    "liveUrl": null,
-    "isPrivate": true,
-    "shortDescription": "Plataforma comercial para óptica: catálogo visual de monturas, lunas antirreflejo y cotización oftálmica.",
-    "description": "Plataforma comercial para atención óptica desarrollada en JavaScript nativo modular. Permite a los asesores y clientes explorar monturas, configurar tratamientos de lunas graduadas (Antirreflejo, Blue Defense, Fotocromático) y calcular presupuestos en segundos.",
-    "problem": "Demora en el proceso presencial de cotización de monturas y cálculo manual de costos de fórmulas ópticas complejas.",
-    "solution": "Aplicación interactiva con catálogo visual categorizado, calculadora reactiva de lunas oftálmicas y validación de prescripciones refractivas.",
-    "keyFeatures": [
-      "Catálogo visual de monturas con especificaciones técnicas (Titanio, Acetato)",
-      "Calculador dinámico de presupuestos según graduación y tratamiento de lunas",
-      "Formulario de captura y validación de recetas oftálmicas",
-      "Diseño adaptable optimizado para tablets y dispositivos en tienda"
-    ],
-    "personalRole": "Desarrollo de la lógica del cotizador oftálmico en JavaScript, maquetación responsiva CSS y optimización del flujo de atención comercial.",
-    "metrics": {
-      "custodia": "Sector Comercial Privado",
-      "interfaz": "JavaScript Nativo",
-      "enfoque": "Catálogo y Cotizador Oftálmico"
-    }
-  },
-  {
-    "id": "Musikeros",
-    "name": "Musikeros",
-    "sectorId": "LBA-0x83B4",
-    "title": "Sitio Web Oficial 'Los Musikeros' (Producción Netlify)",
-    "category": "Desarrollo web",
-    "categorySlug": "web",
-    "technologies": ["HTML/CSS", "JavaScript"],
-    "status": "Finalizado",
-    "statusBadge": "FINALIZADO",
-    "techAnimText": "Integridad verificada",
-    "mockupId": "mockup-musikeros",
-    "mockupNote": "Mockup ilustrativo",
+    "id": "los-musikeros",
+    "title": "Sitio Web \"Los Musikeros\" | Frontend & Deployment",
+    "category": "software",
+    "categoryLabel": "Software & Web",
+    "badge": "PRODUCCIÓN · NETLIFY",
+    "badgeTone": "software",
+    "windowTitle": "https://musikeros.netlify.app",
+    "previewType": "musikeros",
+    "shortDescription": "Plataforma web responsiva con navegación estructurada, secciones dinámicas optimizadas para experiencia de usuario (UX), captura de leads y despliegue productivo en Netlify.",
+    "stack": ["HTML5", "CSS3", "JavaScript", "Netlify"],
     "githubUrl": "https://github.com/XavierEstefanoVasquezYataco/Musikeros",
-    "liveUrl": "https://musikeros.netlify.app",
-    "isPrivate": false,
-    "shortDescription": "Sitio web de alto rendimiento para agrupación musical con reproductor de repertorio y despliegue CI/CD en Netlify.",
-    "description": "Plataforma web oficial desplegada en producción en Netlify Edge. Diseñada con un enfoque de rendimiento extremo, optimización de recursos y diseño responsivo para promocionar eventos musicales y capturar reservas de fechas.",
-    "problem": "Carencia de un canal digital optimizado y accesible para contrataciones directas y difusión del repertorio musical en alta velocidad.",
-    "solution": "Sitio web con HTML5 semántico, CSS3 sin frameworks pesados, pipeline automatizado en Netlify con HTTPS y optimización de carga en móviles.",
-    "keyFeatures": [
-      "Reproductor visual de repertorio musical con barras de audio",
-      "Agenda interactiva de presentaciones y conciertos en vivo",
-      "Formulario directo para solicitud de presupuestos y contrataciones",
-      "Despliegue automatizado en Netlify Edge con HTTPS"
+    "githubLabel": "Ver en GitHub",
+    "demoUrl": "https://musikeros.netlify.app",
+    "architectureFlow": [
+      {
+        "step": "01",
+        "title": "Estructura UX/UI",
+        "detail": "Navegación intuitiva y secciones dinámicas orientadas a conversión.",
+        "icon": "layout"
+      },
+      {
+        "step": "02",
+        "title": "Frontend Responsivo",
+        "detail": "Maquetación nativa en HTML5, CSS3 y JavaScript sin dependencias pesadas.",
+        "icon": "code"
+      },
+      {
+        "step": "03",
+        "title": "Interactividad & Leads",
+        "detail": "Formularios de contacto directo y reservas para captación de clientes.",
+        "icon": "send"
+      },
+      {
+        "step": "04",
+        "title": "Despliegue Productivo",
+        "detail": "Publicación continua en Netlify con HTTPS y alta disponibilidad.",
+        "icon": "globe"
+      }
     ],
-    "personalRole": "Diseño UI/UX, maquetación frontend completa en HTML5/CSS3 nativo, configuración del pipeline de integración y despliegue en Netlify.",
-    "metrics": {
-      "despliegue": "Producción Netlify Edge",
-      "dominio": "musikeros.netlify.app",
-      "stack": "HTML5 Semántico / CSS3 / JS"
+    "caseStudy": {
+      "problem": "Ausencia de un canal digital rápido y estructurado para difundir el repertorio musical y captar solicitudes directas de contratación.",
+      "solution": "Maquetación web nativa optimizada para experiencia de usuario (UX), diseño 100% responsivo, formularios de contacto directo y despliegue continuo en Netlify.",
+      "highlights": [
+        "Navegación clara y secciones dinámicas enfocadas en conversión y lectura ágil.",
+        "Formularios de contacto directo orientados a captura de leads y reservas.",
+        "Flujo de despliegue productivo en Netlify garantizando alta disponibilidad, HTTPS y rendimiento."
+      ],
+      "result": "Sitio web publicado en producción con tiempos de carga veloces y experiencia móvil fluida."
     }
   },
   {
-    "id": "xavier-job-agent",
-    "name": "xavier-job-agent",
-    "sectorId": "LBA-0x6E02",
-    "title": "xavier-job-agent - Agente de IA para Postulaciones Laborales",
-    "category": "IA y Herramientas",
-    "categorySlug": "ia-tools",
-    "technologies": ["Python"],
-    "status": "Prototipo",
-    "statusBadge": "PROTOTIPO",
-    "techAnimText": "Analizando prototipo",
-    "mockupId": "mockup-jobagent",
-    "mockupNote": "Mockup ilustrativo",
+    "id": "recuperacion-forense-ti",
+    "title": "Recuperación Forense & Auditoría TI | PC-3000",
+    "category": "forense",
+    "categoryLabel": "Soporte TI & Forense",
+    "badge": "DNP CORP · ~7 CASOS/DÍA",
+    "badgeTone": "forense",
+    "windowTitle": "pc3000://forensic-lab.diagnostic",
+    "previewType": "forense",
+    "shortDescription": "Gestión de ~7 casos diarios de recuperación crítica de datos en DNP CORP con hardware PC-3000, UFS Explorer y R-Studio, clonación masiva y auditorías CMD/Diskpart.",
+    "stack": ["PC-3000 Forense", "UFS Explorer", "R-Studio", "CMD / Diskpart"],
     "githubUrl": null,
-    "liveUrl": null,
-    "isPrivate": true,
-    "shortDescription": "Herramienta de automatización basada en Python para análisis de vacantes técnicas y compatibilidad con CV.",
-    "description": "Prototipo experimental desarrollado en Python para la optimización de postulaciones laborales técnicas. Emplea técnicas de procesamiento de lenguaje natural (NLP) para extraer tecnologías y requisitos de ofertas de empleo y comparar la concordancia con el perfil del candidato.",
-    "problem": "Invertir horas en revisar manualmente ofertas laborales dispersas y adaptar cartas de presentación sin saber el porcentaje de adecuación técnica.",
-    "solution": "Construcción de un pipeline en Python que procesa vacantes técnicas, extrae los stacks solicitados y compara la concordancia con las competencias del postulante.",
-    "keyFeatures": [
-      "Extracción automatizada de tecnologías y requisitos de vacantes",
-      "Prototipo algorítmico de concordancia semántica de perfil",
-      "Generación contextualizada de argumentos técnicos y cartas adaptadas",
-      "Salida estructurada en consola con trazabilidad de requisitos"
+    "demoUrl": null,
+    "isConfidential": true,
+    "architectureFlow": [
+      {
+        "step": "01",
+        "title": "Diagnóstico de Medios",
+        "detail": "Evaluación de fallas físicas/lógicas (~7 casos/día en DNP CORP).",
+        "icon": "shield"
+      },
+      {
+        "step": "02",
+        "title": "Clonación PC-3000",
+        "detail": "Extracción controlada sector por sector preservando el medio original.",
+        "icon": "harddrive"
+      },
+      {
+        "step": "03",
+        "title": "Reconstrucción Lógica",
+        "detail": "Recuperación con UFS Explorer y R-Studio asegurando integridad.",
+        "icon": "layers"
+      },
+      {
+        "step": "04",
+        "title": "Auditoría & Inventario",
+        "detail": "Validación mediante CMD / Diskpart y registro trazable de activos TI.",
+        "icon": "check"
+      }
     ],
-    "personalRole": "Diseño de la lógica de análisis en Python, prototipado de matching semántico y pruebas locales con ofertas técnicas.",
-    "metrics": {
-      "entorno": "Python 3.x",
-      "enfoque": "Prototipo de Matching NLP",
-      "estado": "En desarrollo local"
+    "caseStudy": {
+      "problem": "Medios de almacenamiento con fallas críticas físicas o lógicas que comprometían información sensible e impedían la continuidad operativa.",
+      "solution": "Diagnóstico de bajo nivel en laboratorio forense utilizando PC-3000, extracción sector por sector con UFS Explorer y R-Studio, clonación de discos y auditoría mediante CMD/Diskpart.",
+      "highlights": [
+        "Recuperación forense de ~7 casos diarios preservando integridad técnica y confidencialidad.",
+        "Clonación de discos e imágenes de sistema para respaldos masivos seguros.",
+        "Auditoría de hardware, validación de unidades y registro trazable de activos TI."
+      ],
+      "result": "Integridad garantizada en casos críticos y trazabilidad verificable en inventario tecnológico (DNP CORP)."
     }
   }
 ]

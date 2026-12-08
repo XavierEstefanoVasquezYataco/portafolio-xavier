@@ -1,0 +1,6 @@
+{
+  "runwayVideoEnabled": false,
+  "runwayVideoSrc": "assets/video/intro-runway.mp4",
+  "ambientAudioEnabled": true,
+  "ambientAudioSrc": "./assets/audio/intro-ambient.mp3"
+}

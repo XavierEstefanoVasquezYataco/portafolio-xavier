@@ -1,103 +1,66 @@
 # Portafolio Web Profesional — Xavier Estefano Vásquez Yataco
 
-> **Concepto Creativo:** "Centro de Recuperación de Datos Forense"  
-> **Perfil:** Software | Soporte TI | Análisis de Datos  
+> **Concepto Visual:** Estudio 3D Procedural (Three.js) + Portafolio Editorial **Dual Theme**:
+> - **Modo Claro (Slate / Piedra suave):** `#DCE2EA`, tarjetas `#EEF2F6` / `#F4F6F9`, texto `#0F172A`, sidebar grafito `#14151A` y acento `#FF4F17`.
+> - **Modo Oscuro (Púrpura Noche):** `#120F1D`, sidebar `#100D1A`, tarjetas `#1B172A`, texto `#F5F3FF` / `#A79FC2`, acentos Violeta `#8B5CF6` & Coral `#FB7185` y degradado en `Descargar CV (PDF)`.
+>
+> **Pilares:** Ingeniería de Software · Análisis de Datos (BI) · Soporte TI Forense  
 > **Ubicación:** Lima, Perú  
-> **Formación:** Estudiante de Ingeniería de Software — 7° Ciclo, Universidad Tecnológica del Perú (UTP) | **Décimo Superior**  
-> **Sitio Web Oficial:** [portafolioxevy.netlify.app](https://portafolioxevy.netlify.app/)  
+> **Formación:** Estudiante de Ingeniería de Software — 7º Ciclo, Universidad Tecnológica del Perú (UTP) | **Décimo Superior (Promedio 17.94)**  
+> **Sitio Web Oficial:** [portafolioxevy.netlify.app](https://portafolioxevy.netlify.app/)
 
 ---
 
-## 💾 Concepto & Dirección de Arte
-
-El portafolio recrea la experiencia de un laboratorio forense de recuperación de medios de almacenamiento:
-1. **Hero de Diagnóstico:** Simula el montaje de cabezales y lectura de bloques LBA con hardware especializado (**PC-3000**), visualizando sectores dañados transicionando a sectores restaurados antes de revelar el perfil profesional.
-2. **Sectores Recuperados:** Cada proyecto de ingeniería y análisis de datos se presenta como una unidad LBA verificada con estado `ACTIVO` (en desarrollo) o `PUBLICADO`.
-3. **Estilo Visual:** Tema oscuro sobrio y corporativo, un único color de acento (**cian forense `#00f0ff`**), tipografía monoespaciada para metadatos y sans-serif moderna para alta legibilidad.
-4. **Accesibilidad & Rendimiento:** Cero dependencias externas pesadas, cumplimiento WCAG AA, compatibilidad con `prefers-reduced-motion` y Lighthouse 90+.
-
----
-
-## 📁 Estructura del Proyecto
+## Arquitectura Modular
 
 ```text
 Portafolio Xavier/
-├── index.html                   # Documento semántico y accesible
+├── index.html                   # Documento HTML5 semántico, SEO (Open Graph / Twitter / Schema.org) y accesible (WCAG 2.1 AA)
 ├── css/
-│   ├── tokens.css               # Variables CSS (:root): colores, tipografía, espaciado
-│   ├── base.css                 # Reset, layout base, botones y badges
-│   ├── hero.css                 # Animación y consola HUD de recuperación forense
-│   └── sections.css             # Estilos de perfil, trayectoria, sectores y contacto
+│   ├── tokens.css               # Variables CSS (:root Claro Slate y [data-theme="dark"] Púrpura Noche) + reduced-motion selectivo
+│   ├── base.css                 # Reset editorial, superficies de navegador tematizadas, tipografía y botones
+│   ├── layout.css               # Split-Screen fluido (--sidebar-current-width: 280px <-> Mini-Rail 72px), selector Claro/Oscuro y Footer
+│   └── components.css           # Escena 3D Overlay + Música ambiental, Hero + KPIs Tilt, Stack Agrupado/Cinta, Acordeón, Proyectos y Certs 3D
 ├── js/
-│   ├── hero-scan.js             # Secuencia de escaneo LBA, logs y revelación
-│   ├── projects.js              # Carga de data/projects.json, filtrado y modal
-│   └── main.js                  # Navegación reactiva, portapapeles y shell interactivo
+│   ├── vendor/three.min.js      # Three.js local (carga diferida bajo demanda solo en escritorio con WebGL)
+│   ├── stack-data.js            # Catálogo agrupado de 26 tecnologías con íconos SVG vectoriales y contexto real
+│   ├── jarvis-audio.js          # Motor unificado J.A.R.V.I.S. (fase1..4.mp3 con bienvenida personal en Fase 1 + respaldo masculino speechSynthesis)
+│   ├── ambient-audio.js         # Instancia global persistente de música ambiental (volumen 0.15, control 100% manual en todas las vistas e Intro 3D)
+│   ├── liquid-canvas.js         # Motor 3D Liquid oscuro procedural para la pantalla del Monitor 3D
+│   ├── studio-3d.js             # Maqueta de escritorio 3D procedural (4 objetos Raycaster + pausa estricta de RAF)
+│   ├── dashboard.js             # Stack Agrupado/Cinta, Proyectos con Drawer de Arquitectura, Certs Flip 3D y Lightbox
+│   └── interactions.js          # Selector Claro/Oscuro (localStorage), Mini-Rail colapsable, Router 3 vistas, CV shimmer, KPIs Tilt y Reloj Lima
 ├── data/
-│   └── projects.json            # Base de datos de proyectos reales
+│   ├── projects.json            # Datos estructurados, flujo de arquitectura y logros técnicos de los Proyectos Estrella
+│   └── media-config.json        # Configuración multimedia opcional (video Runway y audio ambiental sin 404)
 ├── assets/
-│   ├── cv/
-│   │   └── CV_Xavier_Estefano_Vasquez_Yataco.pdf # CV oficial verificado
-│   └── img/                     # Recursos gráficos y multimedia
-├── netlify.toml                 # Configuración de despliegue, seguridad y caché
-├── README.md                    # Documentación técnica
-└── .agents/
-    └── skills/                  # Las 8 skills especializadas del agente
-        ├── accessibility-responsive-qa.md
-        ├── content-writer-es.md
-        ├── deploy-netlify.md
-        ├── github-projects-sync.md
-        ├── hero-recovery-scan.md
-        ├── performance-seo.md
-        ├── portfolio-art-direction.md
-        └── project-case-study.md
+│   ├── audio/                   # Narración masculina J.A.R.V.I.S. (fase1..4.mp3) + música ambiental (intro-ambient.mp3)
+│   ├── cv/CV_Xavier_Vasquez_Yataco.pdf
+│   └── img/
+│       ├── og-portafolio.png    # Tarjeta Open Graph / Twitter Card (1200x630)
+│       └── certificaciones/     # Diplomas en PNG con versiones optimizadas WebP (-90% peso)
+└── netlify.toml                 # Configuración de despliegue, cabeceras de seguridad y caché
 ```
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Características Principales
 
-- **Frontend:** HTML5 semántico, CSS3 modular (Custom Properties), Vanilla JavaScript ES6+.
-- **Soporte TI & Forense:** PC-3000, UFS Explorer, R-Studio, Diskpart / CMD, Auditoría de integridad.
-- **Lenguajes:** Java, C++ (POO), TypeScript, JavaScript, SQL / MySQL, HTML/CSS.
-- **Análisis de Datos:** Power BI (Avanzado / DAX / Modelo Estrella), Python (Pandas / EDA), Excel Profesional (UPC / Romero).
-- **Herramientas & Despliegue:** Git, GitHub, SCRUM, Netlify CI/CD.
-
----
-
-## 🚀 Proyectos Reales Mostrados ("Sectores Recuperados")
-
-| Sector LBA | Proyecto | Lenguaje / Stack | Estado | Enlace |
-| :--- | :--- | :--- | :--- | :--- |
-| `LBA-0x7F2A` | **sumaq-gym** | TypeScript | **ACTIVO** | [GitHub Repo](https://github.com/XavierEstefanoVasquezYataco/sumaq-gym) |
-| `LBA-0x4A1E` | **MinijuegoRPG** | C++ (rama mejora-v2) | **ACTIVO** | [GitHub Repo](https://github.com/XavierEstefanoVasquezYataco/MinijuegoRPG) |
-| `LBA-0x9B01` | **optica-renzo-lens** | JavaScript | **PUBLICADO** | *Repo Privado (Ficha Técnica)* |
-| `LBA-0x2E8D` | **MinimarketInventario** | Java / MySQL (MVC) | **PUBLICADO** | [GitHub Repo](https://github.com/XavierEstefanoVasquezYataco/MinimarketInventario) |
-| `LBA-0x5C19` | **sistema-gestion-escolar** | JavaScript / SQL | **PUBLICADO** | [GitHub Repo](https://github.com/XavierEstefanoVasquezYataco/sistema-gestion-escolar) |
-| `LBA-0x83B4` | **Musikeros** | CSS / HTML | **PUBLICADO** | [GitHub Repo](https://github.com/XavierEstefanoVasquezYataco/Musikeros) • [Demo Netlify](https://musikeros.netlify.app) |
-| `LBA-0x1D0F` | **Proyecto-PowerBI** | Power BI / DAX / ETL | **PUBLICADO** | [GitHub Repo](https://github.com/XavierEstefanoVasquezYataco/Proyecto-PowerBI) |
+- **Selector de Tema `Claro` | `Oscuro` con persistencia (`localStorage`):** Ubicado en el sidebar debajo de la identidad (y compactado en botón de ícono en modo Mini-Rail y en el header móvil), con transiciones limpias entre **Slate claro** y **Púrpura Noche**.
+- **Sidebar Colapsable Fluido (`Expandido 280px` ↔ `Mini-Rail 72px`):** Controlado mediante la variable maestra `--sidebar-current-width` en grid `var(--sidebar-current-width) minmax(0, 1fr)` con transición `0.25s ease`. Al colapsar, el panel derecho y todas las vistas (`Resumen`, `Proyectos`, `Certificaciones` y `Contacto`) se expanden al 100% del ancho con márgenes simétricos (`padding-inline: clamp(1.5rem, 2.5vw, 3rem)`), ícono SVG limpio de audio encendido/apagado en el Mini-Rail y cero desbordamientos en `1920×1080`, `1440×900` y `1366×768`.
+- **Audio Ambiental Continuo con Control 100% Manual (`js/ambient-audio.js`):** Instancia global persistente (`window.__xvyAmbientSingleton`) que reproduce en bucle `./assets/audio/intro-ambient.mp3` a volumen suave (`0.15`, *fade-in* de `1.2s`, con respaldo Web Audio API). Permanece sonando sin cortes ni reinicios al navegar por todas las vistas o abrir/salir de la Intro 3D, apagándose únicamente cuando el visitante pulsa manualmente el botón sincronizado en el sidebar/Mini-Rail, header móvil o pantalla de Intro 3D (`Música: ON / OFF`).
+- **Escena 3D de Introducción (Three.js):** Sala de operaciones interactiva con 4 objetos (`Monitor` → Proyectos, `PC-3000` → Resumen, `Laptop` → Certificaciones, `Altavoz` → recorrido guiado de 4 fases con bienvenida personal en Fase 1 y giro orbital de 360°, Fases 2–4 intactas y entrada automática al portafolio al concluir la Fase 4), `sessionStorage` para no bloquear recargas y pausa total de `requestAnimationFrame` al entrar.
+- **Portafolio Editorial de 3 Vistas + Contacto:**
+  1. **Resumen / Perfil:** Hero limpio sin bloques de código, 3 píldoras conectadas al Stack, 3 KPIs con contadores y tilt 3D (KPI central destacado oscuro en ambos modos), **Stack Técnico** en 4 bloques agrupados (26 tecnologías) con switch `Vista: Cinta | Por grupos`, **Experiencia Laboral** en acordeón con píldoras de impacto y **Contacto Directo**.
+  2. **Proyectos Estrella:** Tarjetas con marco de ventana, filtros sin recarga y panel deslizable **`ARQUITECTURA TÉCNICA`** con diagrama paso a paso, logros técnicos y enlaces a Demo y GitHub.
+  3. **Certificaciones:** 10 diplomas verificados con filtros completos (incluyendo Idiomas), **volteo 3D (`Girar diploma`)** y visor ampliado (`object-fit: contain`) frente/reverso.
 
 ---
 
-## 💻 Vista Previa Local
+## Vista Previa Local
 
-Para ejecutar en local con cualquier servidor estático:
-
-```bash
-# Opción 1: Con Python
+```powershell
 python -m http.server 8000
-
-# Opción 2: Con Node (npx)
-npx serve .
-
-# Opción 3: Abrir directamente index.html en tu navegador preferido
 ```
 
----
-
-## 🌐 Despliegue en Netlify
-
-El archivo `netlify.toml` ya está preparado para despliegue directo conectando el repositorio de GitHub en [app.netlify.com](https://app.netlify.com) o utilizando Netlify CLI:
-
-```bash
-netlify deploy --prod
-```
+Abrir en el navegador: `http://localhost:8000/`

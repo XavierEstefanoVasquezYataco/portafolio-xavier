@@ -3,35 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xavier Estefano Vásquez Yataco | Software, Soporte TI & Análisis de Datos</title>
-  
-  <!-- SEO y Metadatos -->
-  <meta name="description" content="Portafolio profesional de Xavier Estefano Vásquez Yataco. Estudiante de Ingeniería de Software (7° ciclo, UTP, Décimo Superior) en Lima, Perú. Especialista en recuperación de datos (PC-3000), Power BI, Java, TypeScript y C++.">
-  <meta name="keywords" content="Xavier Vasquez Yataco, Ingenieria de Software, UTP, 7 ciclo, Decimo Superior, Recuperacion de Datos, PC-3000, Soporte TI, Analisis de Datos, Power BI, Python, Java, Lima Peru">
+  <title>Xavier Estefano Vásquez Yataco | Ingeniería de Software, Datos (BI) &amp; Soporte TI Forense</title>
+
+  <!-- SEO & Metadatos -->
+  <meta name="description" content="Portafolio editorial interactivo y estudio 3D procedural de Xavier Estefano Vásquez Yataco. Estudiante de Ingeniería de Software (7º Ciclo UTP, Décimo Superior) especializado en Análisis de Datos (Power BI, Python, SQL), Software (Java, Web) y Soporte TI Forense (PC-3000).">
+  <meta name="keywords" content="Xavier Vasquez Yataco, Ingenieria de Software, UTP, Decimo Superior, Power BI, Python, SQL, Java, Soporte TI Forense, PC-3000, Cisco CCNA, AWS, Azure, Lima Peru">
   <meta name="author" content="Xavier Estefano Vásquez Yataco">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#07090e">
+  <meta name="theme-color" id="metaThemeColor" content="#DCE2EA">
 
   <!-- Open Graph / Redes Sociales -->
+  <link rel="canonical" href="https://portafolioxevy.netlify.app/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Xavier Estefano Vásquez Yataco | Centro de Recuperación de Datos">
-  <meta property="og:description" content="Portafolio profesional: Software, Soporte TI & Análisis de Datos. Enfoque en integridad técnica, trazabilidad y seguridad de la información.">
+  <meta property="og:site_name" content="Portafolio — Xavier Vásquez">
+  <meta property="og:title" content="Xavier Estefano Vásquez Yataco | Ingeniería de Software, Datos (BI) &amp; Soporte Forense">
+  <meta property="og:description" content="Portafolio editorial interactivo y estudio 3D. Estudiante 7º Ciclo UTP (Décimo Superior) especializado en Power BI, Python, SQL, Java MVC y recuperación forense PC-3000.">
   <meta property="og:locale" content="es_PE">
   <meta property="og:url" content="https://portafolioxevy.netlify.app/">
+  <meta property="og:image" content="https://portafolioxevy.netlify.app/assets/img/og-portafolio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portafolio profesional de Xavier Estefano Vásquez Yataco — Ingeniería de Software, Análisis de Datos (BI) y Soporte TI Forense">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xavier Estefano Vásquez Yataco | Portafolio Profesional">
+  <meta name="twitter:description" content="Ingeniería de Software · Análisis de Datos (BI) · Soporte TI Forense. 7º Ciclo UTP | Décimo Superior.">
+  <meta name="twitter:image" content="https://portafolioxevy.netlify.app/assets/img/og-portafolio.png">
 
-  <!-- Preconexión de Fuentes -->
+  <!-- Preconexión y Fuentes Google (Space Grotesk, Inter, JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 
-  <!-- Hojas de Estilo Modulares -->
+  <!-- Hojas de Estilo Modulares — Piedra Cálida, Grafito & Tinta -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/sections.css">
-  <link rel="stylesheet" href="css/mockups.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
 
-  <!-- Favicon en formato SVG embebido -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2307090e'/><path d='M30 25 L70 25 L50 50 L70 75 L30 75 L50 50 Z' fill='%2300f0ff'/></svg>">
+  <!-- Control anti-parpadeo de tema (Claro/Oscuro), sidebar Mini-Rail y escena 3D -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('xvy_theme_v1');
+        var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var metaColor = document.getElementById('metaThemeColor');
+        if (metaColor) {
+          metaColor.setAttribute('content', theme === 'dark' ? '#120F1D' : '#DCE2EA');
+        }
+        if (window.innerWidth >= 1024 && localStorage.getItem('xvy_sidebar_collapsed_v1') === '1') {
+          document.documentElement.classList.add('sidebar-collapsed');
+        }
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+
+      try {
+        var seen = sessionStorage.getItem('xvy_3d_seen_v2') === '1';
+        var mobile = window.innerWidth < 768;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hasWebGL = false;
+        if (!mobile && !reduced && !seen) {
+          var c = document.createElement('canvas');
+          var gl = window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+          hasWebGL = !!gl;
+          if (gl) {
+            var lose = gl.getExtension && gl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+          }
+          window.__xvyHasWebGL = hasWebGL;
+        }
+        if (seen || mobile || reduced || !hasWebGL) {
+          document.documentElement.classList.add('studio3d-dismissed');
+        }
+      } catch (_) {
+        document.documentElement.classList.add('studio3d-dismissed');
+      }
+    })();
+  </script>
+
+  <!-- Favicon SVG Vectorial Editorial -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23141413'/><text x='30' y='41' text-anchor='middle' fill='%23F4F3EF' font-family='sans-serif' font-size='25' font-weight='700'>XV</text><circle cx='50' cy='46' r='5' fill='%23FF4F17'/></svg>">
 
   <!-- Datos Estructurados Schema.org -->
   <script type="application/ld+json">
@@ -39,806 +91,1835 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Xavier Estefano Vásquez Yataco",
-    "url": "https://portafolioxevy.netlify.app",
-    "jobTitle": "Software | Soporte TI | Análisis de Datos",
+    "url": "https://portafolioxevy.netlify.app/",
+    "jobTitle": "Ingeniería de Software · Análisis de Datos (BI) · Soporte TI Forense",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
-      "name": "Universidad Tecnológica del Perú"
+      "name": "Universidad Tecnológica del Perú (UTP)"
     },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Lima",
       "addressCountry": "PE"
     },
-    "email": "xavier.vasquez.y@hotmail.com",
+    "email": "mailto:xavier.vasquez.y@hotmail.com",
     "telephone": "+51980426050",
     "sameAs": [
-      "https://github.com/XavierEstefanoVasquezYataco",
+      "https://github.com/XavierEstefanoVasquezYataco/",
       "https://www.linkedin.com/in/xaviere-vasquezy/"
     ],
     "knowsAbout": [
-      "Software Engineering",
-      "Data Recovery (PC-3000, UFS Explorer, R-Studio)",
-      "Power BI & DAX",
-      "Python Data Analysis",
-      "Java & SQL",
-      "TypeScript & C++",
-      "SCRUM & Netlify"
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Python",
+      "Pandas",
+      "SQL / MySQL",
+      "Java",
+      "C++",
+      "TypeScript",
+      "JavaScript",
+      "AWS",
+      "Microsoft Azure AI",
+      "Cisco CCNA",
+      "PC-3000 Forensic Data Recovery"
     ]
   }
   </script>
 </head>
 <body>
+  <!-- Enlace accesible de salto al contenido principal -->
+  <a href="#mainContent" class="skip-link">Saltar al portafolio</a>
 
-  <!-- Enlace accesible de salto al contenido -->
-  <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
+  <!-- =========================================================
+       HEADER COMPACTO MÓVIL (< 1024px)
+       ========================================================= -->
+  <header class="mobile-header" role="banner">
+    <button type="button" class="mobile-brand" data-nav="resumen" aria-label="Ir a Resumen — Xavier Vásquez">
+      <span class="mobile-avatar" aria-hidden="true">XV</span>
+      <span class="mobile-brand-info">
+        <span class="mobile-brand-name">Xavier Vásquez</span>
+        <span class="mobile-brand-status">
+          <svg class="status-check-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Disponible
+        </span>
+      </span>
+    </button>
 
-  <!-- ===============================
-       BARRA DE NAVEGACIÓN
-       =============================== -->
-  <header class="navbar" role="banner">
-    <div class="container navbar-inner">
-      <a href="#hero" class="nav-brand" aria-label="Inicio - Xavier Vásquez">
-        <span class="brand-icon font-mono">&gt;</span>
-        <span>XVY_NODE<span class="font-mono" style="color:var(--accent);">::LAB</span></span>
+    <div class="mobile-header-actions">
+      <button type="button"
+              class="mobile-icon-btn mobile-ambient-btn"
+              data-ambient-toggle
+              aria-pressed="false"
+              aria-label="Activar música ambiental suave"
+              title="Música ambiental: OFF">
+        <svg class="ambient-icon ambient-icon--off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+        <svg class="ambient-icon ambient-icon--on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+      </button>
+      <button type="button"
+              class="mobile-icon-btn"
+              data-theme-toggle
+              aria-label="Cambiar entre modo claro y modo oscuro"
+              title="Cambiar tema (Claro / Oscuro)">
+        <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <a href="./assets/cv/CV_Xavier_Vasquez_Yataco.pdf"
+         download="CV_Xavier_Vasquez_Yataco.pdf"
+         data-cv-download
+         data-cv-idle="CV PDF"
+         class="btn btn-ink btn-sm mobile-cv-btn">
+        <span class="cv-btn-icon" aria-hidden="true">
+          <svg class="cv-download-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="cv-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><g class="cv-arrow"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></g></svg>
+        </span>
+        <span class="cv-btn-label">CV PDF</span>
       </a>
-
-      <div class="nav-status">
-        <span class="status-dot pulse"></span>
-        <span>SISTEMA: EN LÍNEA // LBA OK</span>
-      </div>
-
-      <nav aria-label="Navegación principal">
-        <ul class="nav-menu">
-          <li><a href="#about" class="nav-link">Perfil</a></li>
-          <li><a href="#experience" class="nav-link">Trayectoria</a></li>
-          <li><a href="#projects" class="nav-link">Sectores</a></li>
-          <li><a href="#stack" class="nav-link">Stack</a></li>
-          <li><a href="#contact" class="nav-link">Contacto</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-cta">
-        <a href="assets/cv/CV_Xavier_Estefano_Vasquez_Yataco.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" download>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          CV [PDF]
-        </a>
-      </div>
+      <button type="button"
+              id="mobileMenuToggle"
+              class="mobile-menu-toggle"
+              aria-label="Abrir menú de navegación"
+              aria-expanded="false"
+              aria-controls="sidebarNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
     </div>
   </header>
 
-  <main id="mainContent">
+  <div class="app-shell">
 
-    <!-- ===============================
-         HERO SECTION: CENTRO DE RECUPERACIÓN
-         =============================== -->
-    <section id="hero" class="hero-section" aria-label="Centro de Recuperación Forense">
-      <div class="container">
-        
-        <div id="heroConsole" class="hero-console">
-          
-          <!-- Barra superior de la consola -->
-          <div class="console-topbar">
-            <div class="topbar-left">
-              <div class="topbar-dots" aria-hidden="true">
-                <span class="topbar-dot active"></span>
-                <span class="topbar-dot"></span>
-                <span class="topbar-dot"></span>
-              </div>
-              <div class="console-title font-mono">
-                <span>ESTACIÓN_FORENSE // PC-3000 DISK RECOVERY LUN_0</span>
+    <!-- =========================================================
+         BARRA LATERAL IZQUIERDA FIJA OSCURA (#121316)
+         Calibrada para cero desbordamiento vertical en 1366x768
+         ========================================================= -->
+    <aside id="sidebarNav" class="sidebar" aria-label="Identidad y navegación principal">
+      <div class="sidebar-inner">
+
+        <!-- Identidad, botón Colapsar/Expandir, Selector Claro/Oscuro y Estado -->
+        <div class="sidebar-profile">
+          <div class="sidebar-top-row">
+            <div class="sidebar-identity">
+              <div class="sidebar-avatar" aria-hidden="true">XV</div>
+              <div class="sidebar-identity-text">
+                <p class="sidebar-name">Xavier Vásquez</p>
+                <p class="sidebar-role">Ing. de Software · 7º Ciclo UTP</p>
               </div>
             </div>
-            
-            <div class="topbar-right">
-              <button type="button" id="skipScanBtn" class="skip-btn" title="Saltar secuencia de escaneo">
-                Saltar animación [ESC]
-              </button>
-            </div>
+            <button type="button"
+                    id="sidebarCollapseBtn"
+                    class="sidebar-collapse-btn"
+                    aria-expanded="true"
+                    aria-label="Colapsar barra lateral a modo Mini-Rail"
+                    title="Colapsar barra lateral">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>
+            </button>
           </div>
 
-          <div class="hero-body">
+          <p class="sidebar-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Lima, Perú · Décimo Superior
+          </p>
 
-            <!-- FASE 1 & 2: VISTA DE ESCANEO ACTIVO -->
-            <div id="scanView" class="scan-view" aria-live="polite">
-              
-              <div class="scan-hud">
-                <div class="hud-item">
-                  <span class="hud-label">Dispositivo</span>
-                  <span class="hud-value font-mono">DRIVE-01: WD_SATA</span>
-                </div>
-                <div class="hud-item">
-                  <span class="hud-label">Bloques LBA</span>
-                  <span class="hud-value font-mono">0x00000 - 0x7FFFF</span>
-                </div>
-                <div class="hud-item">
-                  <span class="hud-label">Modo Forense</span>
-                  <span class="hud-value font-mono">PC-3000 EXPRESS</span>
-                </div>
-                <div class="hud-item">
-                  <span class="hud-label">Estado de Trazabilidad</span>
-                  <span class="hud-value font-mono" style="color:var(--status-recovered);">100% AUDITADO</span>
-                </div>
+          <!-- Selector segmentado de tema (Claro | Oscuro) -->
+          <div class="theme-segmented" role="group" aria-label="Selector de tema de interfaz">
+            <button type="button"
+                    class="theme-seg-btn is-active"
+                    data-theme-set="light"
+                    aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+              Claro
+            </button>
+            <button type="button"
+                    class="theme-seg-btn"
+                    data-theme-set="dark"
+                    aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              Oscuro
+            </button>
+          </div>
+
+          <!-- Botón compacto de ícono para alternar tema cuando el sidebar está en Mini-Rail -->
+          <button type="button"
+                  class="theme-rail-btn"
+                  data-theme-toggle
+                  aria-label="Cambiar entre modo claro y modo oscuro"
+                  title="Cambiar tema (Claro / Oscuro)">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+
+          <div class="status-pill" role="status">
+            <svg class="status-check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Disponible para Prácticas Preprofesionales</span>
+          </div>
+        </div>
+
+        <!-- Menú de 3 Vistas + Salto a Contacto + Utilidades (Intro 3D y Música Ambiental) -->
+        <nav aria-label="Navegación de vistas del portafolio">
+          <p class="sidebar-section-label">Navegación</p>
+          <ul class="sidebar-nav-list">
+            <li>
+              <button type="button" class="sidebar-nav-btn is-active" data-nav="resumen" aria-current="page" title="Resumen / Perfil" aria-label="Resumen / Perfil">
+                <span class="sidebar-nav-link-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  <span class="sidebar-nav-text">Resumen / Perfil</span>
+                </span>
+                <span class="sidebar-nav-indicator" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-nav-btn" data-nav="proyectos" title="Proyectos Estrella" aria-label="Proyectos Estrella">
+                <span class="sidebar-nav-link-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  <span class="sidebar-nav-text">Proyectos Estrella</span>
+                </span>
+                <span class="sidebar-nav-indicator" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-nav-btn" data-nav="certificaciones" title="Certificaciones" aria-label="Certificaciones">
+                <span class="sidebar-nav-link-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg>
+                  <span class="sidebar-nav-text">Certificaciones</span>
+                </span>
+                <span class="sidebar-nav-indicator" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="sidebar-nav-btn" data-nav="contacto" title="Contacto" aria-label="Contacto">
+                <span class="sidebar-nav-link-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span class="sidebar-nav-text">Contacto</span>
+                </span>
+                <span class="sidebar-nav-indicator" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="sidebar-utility-grid">
+            <button type="button" id="openStudio3DBtn" class="sidebar-3d-btn" aria-label="Abrir introducción 3D interactiva" title="Introducción 3D">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              <span class="sidebar-3d-btn-label">Intro 3D</span>
+            </button>
+
+            <button type="button"
+                    class="sidebar-ambient-btn"
+                    data-ambient-toggle
+                    aria-pressed="false"
+                    aria-label="Activar música ambiental suave"
+                    title="Música ambiental: OFF">
+              <svg class="ambient-icon ambient-icon--off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+              <svg class="ambient-icon ambient-icon--on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+              <span class="sidebar-ambient-label">Audio</span>
+              <span class="ambient-state-pill js-ambient-state">OFF</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Botón Principal Descargar CV (shimmer + estado) + Accesos Directos -->
+        <div class="sidebar-footer">
+          <a href="./assets/cv/CV_Xavier_Vasquez_Yataco.pdf"
+             download="CV_Xavier_Vasquez_Yataco.pdf"
+             data-cv-download
+             data-cv-idle="Descargar CV (PDF)"
+             class="btn sidebar-cv-btn"
+             title="Descargar CV (PDF)"
+             aria-label="Descargar currículum actualizado en formato PDF">
+            <span class="cv-btn-content">
+              <span class="cv-btn-icon" aria-hidden="true">
+                <svg class="cv-download-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="cv-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <g class="cv-arrow">
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </g>
+                </svg>
+              </span>
+              <span class="cv-btn-label">Descargar CV (PDF)</span>
+            </span>
+          </a>
+
+          <div class="sidebar-direct-wrap">
+            <p class="sidebar-section-label">Accesos Directos</p>
+            <div class="sidebar-direct-list">
+              <!-- GitHub -->
+              <a href="https://github.com/XavierEstefanoVasquezYataco/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="sidebar-action-card"
+                 title="GitHub — XavierEstefanoVasquezYataco"
+                 aria-label="Abrir perfil de GitHub de Xavier Vásquez">
+                <span class="sidebar-action-left">
+                  <span class="sidebar-action-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </span>
+                  <span class="sidebar-action-text">
+                    <span class="sidebar-action-title">GitHub</span>
+                    <span class="sidebar-action-sub">XavierEstefanoVasquezYataco</span>
+                  </span>
+                </span>
+                <svg class="sidebar-action-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/xaviere-vasquezy/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="sidebar-action-card"
+                 title="LinkedIn — /in/xaviere-vasquezy"
+                 aria-label="Abrir perfil de LinkedIn de Xavier Vásquez">
+                <span class="sidebar-action-left">
+                  <span class="sidebar-action-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  </span>
+                  <span class="sidebar-action-text">
+                    <span class="sidebar-action-title">LinkedIn</span>
+                    <span class="sidebar-action-sub">/in/xaviere-vasquezy</span>
+                  </span>
+                </span>
+                <svg class="sidebar-action-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+
+              <!-- Correo electrónico (abrir o copiar) -->
+              <div class="sidebar-email-card">
+                <a href="mailto:xavier.vasquez.y@hotmail.com"
+                   class="sidebar-email-main"
+                   title="Correo — xavier.vasquez.y@hotmail.com"
+                   aria-label="Enviar correo electrónico a Xavier Vásquez">
+                  <span class="sidebar-action-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </span>
+                  <span class="sidebar-action-text">
+                    <span class="sidebar-action-title">Correo</span>
+                    <span class="sidebar-action-sub">xavier.vasquez.y@hotmail.com</span>
+                  </span>
+                </a>
+                <button type="button" class="sidebar-email-copy" data-copy-email aria-label="Copiar dirección de correo electrónico">
+                  <span class="js-copy-label">Copiar</span>
+                </button>
               </div>
-
-              <!-- Rejilla de sectores LBA -->
-              <div class="sector-grid-wrapper">
-                <div class="sector-grid-header">
-                  <span>MAPA DE SECTORES FÍSICOS (LBA BLOCKS)</span>
-                  <span id="progressPct" style="color:var(--accent);">0%</span>
-                </div>
-                <div id="sectorGrid" class="sector-grid" aria-hidden="true">
-                  <!-- Generado por hero-scan.js -->
-                </div>
-              </div>
-
-              <!-- Barra de progreso -->
-              <div class="recovery-progress-container">
-                <div class="progress-labels">
-                  <span>Recuperando clústeres dañados y validando integridad de firma...</span>
-                  <span class="font-mono">PASS 1/1</span>
-                </div>
-                <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                  <div id="progressFill" class="progress-fill"></div>
-                </div>
-              </div>
-
-              <!-- Ventana de terminal con logs -->
-              <div id="terminalLogs" class="terminal-window" aria-atomic="true">
-                <div class="terminal-line dim">Iniciando protocolo de diagnóstico forense...</div>
-              </div>
-
             </div>
+          </div>
+        </div>
 
-            <!-- FASE 3: IDENTIDAD REVELADA -->
-            <div id="identityView" class="identity-view">
-              
-              <div class="identity-badge-row">
-                <span class="badge badge-active">
-                  <span class="status-dot"></span>
-                  7° CICLO // UTP
-                </span>
-                <span class="badge badge-recovered">
-                  <span class="status-dot"></span>
-                  DÉCIMO SUPERIOR
-                </span>
-                <span class="badge badge-dim font-mono">
-                  LIMA, PERÚ
-                </span>
-                <span class="identity-meta">
-                  INTEGRIDAD: 100% OK
+      </div>
+    </aside>
+
+    <!-- =========================================================
+         PANEL PRINCIPAL DERECHO — 3 VISTAS INDEPENDIENTES
+         ========================================================= -->
+    <main id="mainContent" class="dashboard-main">
+
+      <!-- *********************************************************
+           VISTA 1: RESUMEN / PERFIL (VISTA POR DEFECTO)
+           Hero Limpio + 3 KPIs Tilt -> Stack Agrupado (Opción C) -> Experiencia Acordeón -> Contacto
+           ********************************************************* -->
+      <div id="view-resumen" class="view-panel is-active" data-view="resumen" role="region" aria-label="Vista Resumen y Perfil">
+        <div class="bento-grid">
+
+          <!-- 1. HERO EDITORIAL LIMPIO A ANCHO EQUILIBRADO + 3 KPIs CON TILT 3D -->
+          <section id="overview" class="bento-card hero-card bento-span-12 reveal-card" aria-labelledby="heroHeading">
+            <div class="hero-header">
+              <h1 id="heroHeading" class="hero-title">Xavier Estefano Vásquez Yataco</h1>
+
+              <div class="hero-meta-row">
+                <div class="hero-meta-badges">
+                  <span class="hero-badge-editorial">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Décimo Superior · UTP
+                  </span>
+                </div>
+                <span class="hero-availability-note">
+                  Lima, Perú · Prácticas Preprofesionales
                 </span>
               </div>
 
-              <div class="identity-main">
-                <span class="identity-greeting font-mono">> SECTOR RESTAURADO // INGENIERO DE SOFTWARE</span>
-                <h1 class="identity-name">Xavier Estefano Vásquez Yataco</h1>
-                <p class="identity-role">Software | Soporte TI | Análisis de Datos</p>
-                
-                <p class="identity-bio">
-                  Estudiante de <strong>Ingeniería de Software del 7° ciclo en la Universidad Tecnológica del Perú (UTP)</strong>, con récord académico en el <strong>Décimo Superior</strong>. Especializado en soporte técnico de nivel forense con experiencia en <strong>recuperación de datos mediante hardware especializado (PC-3000, UFS, R-Studio)</strong>, gestión analítica con <strong>Python, Power BI y Excel</strong>, y desarrollo de software robusto con <strong>Java, SQL, TypeScript y C++</strong>. Orientado a la seguridad de la información, trazabilidad institucional e integridad técnica.
+              <div class="hero-subtitle-reveal" aria-live="off">
+                <span class="hero-reveal-dash" aria-hidden="true"></span>
+                <p id="heroRevealText" class="hero-reveal-text">
+                  Ingeniería de Software · Análisis de Datos (BI) · Soporte TI Forense
                 </p>
               </div>
 
-              <!-- Pilares técnicos destacados -->
-              <div class="identity-pillars">
-                <div class="pillar-card">
-                  <div class="pillar-title">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    Seguridad de la Información
-                  </div>
-                  <div class="pillar-desc">
-                    Tratamiento confidencial de datos, custodia de evidencia digital y auditorías preventivas.
-                  </div>
+              <!-- Píldoras interactivas conectadas al bloque de Stack Técnico -->
+              <div class="hero-pillars-bar">
+                <div class="hero-pillars-inline" role="group" aria-label="Resaltar especialidad en el Stack Técnico">
+                  <button type="button" class="pillar-chip" data-pillar="software" aria-pressed="false">
+                    <span class="pillar-dot" aria-hidden="true"></span>
+                    Ingeniería de Software
+                  </button>
+                  <button type="button" class="pillar-chip" data-pillar="datos" aria-pressed="false">
+                    <span class="pillar-dot" aria-hidden="true"></span>
+                    Análisis de Datos (BI)
+                  </button>
+                  <button type="button" class="pillar-chip" data-pillar="forense" aria-pressed="false">
+                    <span class="pillar-dot" aria-hidden="true"></span>
+                    Soporte TI Forense
+                  </button>
                 </div>
-
-                <div class="pillar-card">
-                  <div class="pillar-title">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    Trazabilidad Estricta
-                  </div>
-                  <div class="pillar-desc">
-                    Historial de cambios, gestión de inventarios patrimoniales y registros sin pérdida de información.
-                  </div>
-                </div>
-
-                <div class="pillar-card">
-                  <div class="pillar-title">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                    Integridad Técnica
-                  </div>
-                  <div class="pillar-desc">
-                    Arquitecturas limpias (MVC), modelos dimensionales verificados y tipado riguroso.
-                  </div>
-                </div>
-              </div>
-
-              <!-- Acciones principales -->
-              <div class="identity-actions">
-                <a href="#projects" class="btn btn-primary">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-                  Explorar Sectores Recuperados
-                </a>
-                <a href="assets/cv/CV_Xavier_Estefano_Vasquez_Yataco.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" download>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  Descargar CV Oficial
-                </a>
-                <button type="button" id="restartScanBtn" class="btn btn-outline" title="Volver a ver la animación de escaneo">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-                  Re-escanear
+                <button type="button" id="clearPillarFilterBtn" class="pillar-reset-btn" hidden>
+                  Mostrar todos
                 </button>
               </div>
 
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===============================
-         SECCIÓN SOBRE MÍ / INTEGRIDAD
-         =============================== -->
-    <section id="about" class="about-section">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-label">Módulo 01 // Perfil & Rendimiento</span>
-          <h2 class="section-title">Ingeniería con Enfoque Forense y Analítico</h2>
-          <p class="section-description">
-            Formación académica de alto rendimiento respaldada por experiencia práctica en soporte de infraestructura crítica, recuperación de datos e ingeniería de software.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          
-          <div class="about-content">
-            <p class="about-text">
-              Mi trayectoria combina la <strong>recuperación y análisis técnico de bajo nivel</strong> con el diseño y construcción de soluciones de software. Experiencia resolviendo casos críticos de pérdida de información mediante equipos forenses como <strong>PC-3000</strong>, validando medios de almacenamiento con diagnósticos a nivel de hardware y herramientas de línea de comandos.
-            </p>
-            <p class="about-text">
-              En el ámbito analítico, diseño pipelines <strong>ETL con Power Query</strong>, modelos dimensionales en estrella y métricas en <strong>DAX y Python</strong> para transformar datos brutos en decisiones estratégicas. En el desarrollo de software aplico principios de arquitectura ordenada (MVC), programación orientada a objetos en C++ y Java, y tipado estricto con TypeScript.
-            </p>
-
-            <div class="education-box">
-              <div class="education-title">
-                <strong>Universidad Tecnológica del Perú (UTP)</strong>
-              </div>
-              <div class="education-details">
-                Pregrado en Ingeniería de Software — <strong>7° Ciclo</strong> (2024 – En Curso)
-              </div>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">
-                Reconocimiento: <strong>Décimo Superior</strong> otorgado por rendimiento académico destacado (ciclo 2 - agosto 2025).
+              <p class="hero-summary">
+                Estudiante de <strong>Ingeniería de Software (7º Ciclo, UTP · Décimo Superior)</strong> con experiencia técnica comprobada en recuperación forense de datos con <strong>PC-3000 (~7 casos/día)</strong>, modelado y analítica en <strong>Power BI, DAX, Python y SQL</strong>, y desarrollo estructurado en Java (MVC) y Web. Orientado a la seguridad de la información, trazabilidad e integridad técnica en cada operación.
               </p>
             </div>
-          </div>
 
-          <div class="stats-grid">
-            <div class="stat-card">
-              <div class="stat-number font-mono">7°</div>
-              <div class="stat-label">Ciclo UTP</div>
-              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Ingeniería de Software</p>
+            <!-- 3 Tarjetas KPI con Contadores Animados + 3D Tilt + Brillo Diagonal -->
+            <div class="kpi-row" aria-label="Indicadores clave de perfil">
+              <div class="kpi-tile kpi-tile--software" data-tilt-kpi>
+                <span class="kpi-glare" aria-hidden="true"></span>
+                <span class="kpi-value" data-kpi-target="7" data-kpi-suffix="º Ciclo UTP" data-kpi-duration="650">7º Ciclo UTP</span>
+                <span class="kpi-label">Ingeniería de Software</span>
+                <span class="kpi-sub">Pregrado · 2024 – En curso</span>
+              </div>
+
+              <div class="kpi-tile kpi-tile--accent" data-tilt-kpi>
+                <span class="kpi-glare" aria-hidden="true"></span>
+                <span class="kpi-value" data-kpi-target="10" data-kpi-prefix="Top " data-kpi-suffix="%" data-kpi-duration="750">Top 10%</span>
+                <span class="kpi-label">Décimo Superior</span>
+                <span class="kpi-sub">UTP · Promedio <strong class="kpi-sub-metric" data-kpi-target="17.94" data-kpi-decimals="2" data-kpi-duration="900">17.94</strong></span>
+              </div>
+
+              <div class="kpi-tile kpi-tile--forense" data-tilt-kpi>
+                <span class="kpi-glare" aria-hidden="true"></span>
+                <span class="kpi-value" data-kpi-target="3000" data-kpi-prefix="PC-" data-kpi-suffix=" &amp; Power BI" data-kpi-duration="850">PC-3000 &amp; Power BI</span>
+                <span class="kpi-label">Forense + Analítica BI</span>
+                <span class="kpi-sub">Hardware Forense · Python · DAX</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. STACK TECNOLÓGICO & FRAMEWORKS — CUADROS AGRUPADOS (OPCIÓN C) + SWITCH DISCRETO -->
+          <section id="stack" class="bento-card bento-span-12 reveal-card" aria-labelledby="stackHeading">
+            <div class="card-header stack-card-header">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                </span>
+                <div>
+                  <h2 id="stackHeading" class="card-title">Stack Técnico &amp; Frameworks</h2>
+                  <p id="stackSubtitle" class="card-kicker">4 especialidades verificadas · Pasa el cursor por cada chip para ver su aplicación real</p>
+                </div>
+              </div>
+
+              <div class="stack-header-controls">
+                  <button type="button" class="stack-spotlight-reset" id="stackSpotlightReset" hidden>
+                    <span id="stackSpotlightLabel">Enfoque activo</span>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                <span id="stackCounter" class="card-kicker">26 tecnologías</span>
+                <div class="stack-switch-wrap">
+                  <span class="stack-switch-label">Vista:</span>
+                  <div class="stack-view-switch" role="group" aria-label="Cambiar vista del stack técnico">
+                    <button type="button" class="stack-switch-btn" data-stack-mode="marquee" aria-pressed="false">
+                      Cinta
+                    </button>
+                    <button type="button" class="stack-switch-btn is-active" data-stack-mode="groups" aria-pressed="true">
+                      Por grupos
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-number font-mono">Top 10%</div>
-              <div class="stat-label">Décimo Superior</div>
-              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Reconocimiento oficial</p>
+            <!-- Vista por defecto: 4 Cuadros Agrupados (Estilo Opción C) -->
+            <div id="stackGroupsGrid" class="stack-groups-grid" aria-label="Tecnologías organizadas por especialidad">
+              <!-- Renderizado dinámicamente desde js/stack-data.js + js/dashboard.js -->
             </div>
 
-            <div class="stat-card">
-              <div class="stat-number font-mono">PC-3000</div>
-              <div class="stat-label">Hardware Forense</div>
-              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">UFS Explorer & R-Studio</p>
+            <!-- Vista secundaria opcional: Cinta Cinética (Marquee) -->
+            <div id="stackMarquee" class="stack-marquee-shell" aria-label="Cinta cinética de tecnologías" hidden>
+              <!-- Renderizado dinámicamente desde js/stack-data.js + js/dashboard.js -->
+            </div>
+          </section>
+
+          <!-- 3. EXPERIENCIA LABORAL (ACORDEÓN DESPLEGABLE + PÍLDORAS DE IMPACTO + CV ACTUALIZADO) -->
+          <section id="experience" class="bento-card bento-span-12 reveal-card" aria-labelledby="experienceHeading">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </span>
+                <div>
+                  <h2 id="experienceHeading" class="card-title">Experiencia Laboral</h2>
+                  <p class="card-kicker">Impacto operativo verificable · Haz clic en cada tarjeta para desplegar funciones</p>
+                </div>
+              </div>
+              <div class="exp-header-right">
+                <span class="card-kicker">2024 – 2026</span>
+                <button type="button" id="toggleAllExpBtn" class="exp-toggle-all-btn">
+                  Expandir todo
+                </button>
+              </div>
             </div>
 
-            <div class="stat-card">
-              <div class="stat-number font-mono">100%</div>
-              <div class="stat-label">Integridad de Datos</div>
-              <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Trazabilidad y control</p>
+            <ol id="experienceAccordion" class="exp-accordion">
+              <!-- 1. DNP CORP (Abierta por defecto) -->
+              <li class="exp-item exp-item--forense is-open" data-exp-item>
+                <button type="button"
+                        class="exp-trigger"
+                        id="exp-btn-dnp"
+                        aria-expanded="true"
+                        aria-controls="exp-panel-dnp">
+                  <span class="exp-trigger-main">
+                    <span class="exp-dot exp-dot--forense" aria-hidden="true"></span>
+                    <span class="exp-title-wrap">
+                      <span class="exp-heading">
+                        <span class="exp-company">DNP CORP</span><span class="exp-sep">/</span><span class="exp-role">Practicante de Soporte TI</span>
+                      </span>
+                      <span class="exp-impact-pill exp-impact-pill--forense">~7 casos/día</span>
+                    </span>
+                  </span>
+                  <span class="exp-trigger-meta">
+                    <span class="exp-dates">Ene 2026 – Abr 2026</span>
+                    <span class="exp-chevron" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </span>
+                </button>
+                <div class="exp-panel" id="exp-panel-dnp" role="region" aria-labelledby="exp-btn-dnp">
+                  <div class="exp-panel-inner">
+                    <ul class="exp-bullets">
+                      <li>Gestioné un promedio de 7 casos diarios de recuperación crítica de datos mediante hardware y software especializado (PC-3000, UFS Explorer, R-Studio), asegurando la integridad de la información recuperada.</li>
+                      <li>Ejecuté soporte técnico y mantenimiento preventivo y correctivo de equipos (PC y laptops), además de clonación de discos e imágenes de sistema para respaldo masivo de datos.</li>
+                      <li>Realicé auditorías de dispositivos y diagnósticos de hardware mediante CMD y Diskpart para verificar la integridad técnica de unidades de almacenamiento.</li>
+                      <li>Supervisé y registré activos TI en sistemas internos, optimizando el control del inventario tecnológico.</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <!-- 2. EXACT -->
+              <li class="exp-item exp-item--software" data-exp-item>
+                <button type="button"
+                        class="exp-trigger"
+                        id="exp-btn-exact"
+                        aria-expanded="false"
+                        aria-controls="exp-panel-exact">
+                  <span class="exp-trigger-main">
+                    <span class="exp-dot exp-dot--software" aria-hidden="true"></span>
+                    <span class="exp-title-wrap">
+                      <span class="exp-heading">
+                        <span class="exp-company">EXACT</span><span class="exp-sep">/</span><span class="exp-role">Auxiliar de Recepción y Validación</span>
+                      </span>
+                      <span class="exp-impact-pill exp-impact-pill--software">300–600 docs/día</span>
+                    </span>
+                  </span>
+                  <span class="exp-trigger-meta">
+                    <span class="exp-dates">Jun 2025 – Dic 2025</span>
+                    <span class="exp-chevron" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </span>
+                </button>
+                <div class="exp-panel" id="exp-panel-exact" role="region" aria-labelledby="exp-btn-exact">
+                  <div class="exp-panel-inner">
+                    <ul class="exp-bullets">
+                      <li>Recepcioné, validé y procesé entre 300 y 600 documentos bancarios confidenciales diarios (cheques, valores, tarjetas y documentación intergerencial), garantizando confidencialidad y trazabilidad sin pérdidas.</li>
+                      <li>Controlé el registro y cuadre exacto de envíos entre gerencias mediante escáneres de códigos de barras (etiquetado por documento) vinculados a un historial maestro en Excel.</li>
+                      <li>Apoyé en la organización, clasificación y digitalización de expedientes físicos y electrónicos, manteniendo el orden y la integridad del flujo documental.</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+
+              <!-- 3. Empresa de Plásticos Trébol -->
+              <li class="exp-item exp-item--cloud" data-exp-item>
+                <button type="button"
+                        class="exp-trigger"
+                        id="exp-btn-trebol"
+                        aria-expanded="false"
+                        aria-controls="exp-panel-trebol">
+                  <span class="exp-trigger-main">
+                    <span class="exp-dot exp-dot--cloud" aria-hidden="true"></span>
+                    <span class="exp-title-wrap">
+                      <span class="exp-heading">
+                        <span class="exp-company">Empresa de Plásticos Trébol</span><span class="exp-sep">/</span><span class="exp-role">Operador Informático</span>
+                      </span>
+                      <span class="exp-impact-pill exp-impact-pill--cloud">Soporte Integral TI</span>
+                    </span>
+                  </span>
+                  <span class="exp-trigger-meta">
+                    <span class="exp-dates">Mar 2024 – Abr 2025</span>
+                    <span class="exp-chevron" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                  </span>
+                </button>
+                <div class="exp-panel" id="exp-panel-trebol" role="region" aria-labelledby="exp-btn-trebol">
+                  <div class="exp-panel-inner">
+                    <ul class="exp-bullets">
+                      <li>Brindé soporte técnico integral de hardware, software y sistemas Windows a usuarios internos de la organización, asegurando la continuidad operativa diaria.</li>
+                      <li>Ejecuté mantenimiento preventivo y correctivo, instalación y configuración de estaciones de trabajo, servidores y periféricos.</li>
+                      <li>Implementé copias de seguridad (backups), actualización de antivirus y control de parches de seguridad.</li>
+                      <li>Supervisé procesos batch, gestioné colas de impresión y realicé monitoreo de servidores.</li>
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- 4. CONTACTO DIRECTO (AL FINAL DE VISTA 1) -->
+          <section id="contact" class="bento-card bento-span-12 reveal-card" aria-labelledby="contactHeading">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="card-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </span>
+                <div>
+                  <h2 id="contactHeading" class="card-title">Contacto Directo</h2>
+                  <p class="card-kicker">Disponible para prácticas preprofesionales en Lima o remoto</p>
+                </div>
+              </div>
+              <a href="./assets/cv/CV_Xavier_Vasquez_Yataco.pdf"
+                 download="CV_Xavier_Vasquez_Yataco.pdf"
+                 data-cv-download
+                 data-cv-idle="Descargar CV (PDF)"
+                 class="btn btn-ink btn-sm">
+                <span class="cv-btn-icon" aria-hidden="true">
+                  <svg class="btn-accent-icon cv-download-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="cv-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><g class="cv-arrow"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></g></svg>
+                </span>
+                <span class="cv-btn-label">Descargar CV (PDF)</span>
+              </a>
             </div>
-          </div>
+
+            <div class="contact-grid">
+              <!-- Email + Copiar Email -->
+              <div class="contact-tile">
+                <div class="contact-tile-left">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </span>
+                  <div class="contact-meta">
+                    <span class="contact-label">Correo</span>
+                    <a href="mailto:xavier.vasquez.y@hotmail.com" class="contact-value" title="xavier.vasquez.y@hotmail.com">xavier.vasquez.y@hotmail.com</a>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-editorial btn-sm" data-copy-email aria-label="Copiar dirección de correo electrónico">
+                  <span class="js-copy-label">Copiar Email</span>
+                </button>
+              </div>
+
+              <!-- Teléfono -->
+              <a href="tel:+51980426050" class="contact-tile" aria-label="Llamar al teléfono +51 980 426 050">
+                <div class="contact-tile-left">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </span>
+                  <div class="contact-meta">
+                    <span class="contact-label">Teléfono</span>
+                    <span class="contact-value">+51 980 426 050</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/xaviere-vasquezy/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="contact-tile"
+                 aria-label="Abrir perfil de LinkedIn">
+                <div class="contact-tile-left">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  </span>
+                  <div class="contact-meta">
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value">/in/xaviere-vasquezy</span>
+                  </div>
+                </div>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/XavierEstefanoVasquezYataco/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="contact-tile"
+                 aria-label="Abrir perfil de GitHub">
+                <div class="contact-tile-left">
+                  <span class="contact-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                  </span>
+                  <div class="contact-meta">
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">XavierEstefanoVasquezYataco</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </section>
 
         </div>
-
       </div>
-    </section>
 
-    <!-- ===============================
-         SECCIÓN TRAYECTORIA LABORAL
-         =============================== -->
-    <section id="experience" class="timeline-section">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-label">Módulo 02 // Historial Laboral & Operaciones</span>
-          <h2 class="section-title">Experiencia Comprobada</h2>
-          <p class="section-description">
-            Casos reales de soporte técnico especializado, custodia documental e infraestructura corporativa.
-          </p>
-        </div>
+      <!-- *********************************************************
+           VISTA 2: PROYECTOS ESTRELLA (MARCOS DE VENTANA + DRAWER ARQUITECTURA)
+           ********************************************************* -->
+      <div id="view-proyectos" class="view-panel" data-view="proyectos" role="region" aria-label="Vista Proyectos Estrella" hidden>
 
-        <div class="timeline">
-          
-          <!-- DNP CORP -->
-          <div class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-role">Practicante de Soporte TI</h3>
-                  <div class="timeline-company">DNP CORP</div>
-                </div>
-                <div class="timeline-period">Enero 2026 — Abril 2026</div>
-              </div>
-              <ul class="timeline-tasks">
-                <li>Gestión exitosa de casos críticos de recuperación de datos mediante hardware especializado (PC-3000, UFS, R-Studio), asegurando la integridad de la información recuperada.</li>
-                <li>Implementación de clonación de discos e imágenes de sistema para respaldo masivo de datos.</li>
-                <li>Ejecución de auditorías de dispositivos y validación de hardware mediante CMD y Diskpart para verificar la integridad técnica de unidades.</li>
-                <li>Supervisión y registro de activos TI en sistemas internos, optimizando el control de inventario tecnológico.</li>
-              </ul>
-            </div>
+        <!-- Filtros interactivos sin recarga -->
+        <div class="filter-bar" role="toolbar" aria-label="Filtros de Proyectos Estrella">
+          <div class="filter-pills">
+            <button type="button" class="filter-btn is-active" data-project-filter="all" aria-pressed="true">
+              Todos <span class="filter-count">4</span>
+            </button>
+            <button type="button" class="filter-btn" data-project-filter="datos" aria-pressed="false">
+              Análisis de Datos (BI) <span class="filter-count">1</span>
+            </button>
+            <button type="button" class="filter-btn" data-project-filter="software" aria-pressed="false">
+              Software &amp; Web <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-project-filter="forense" aria-pressed="false">
+              Soporte TI &amp; Forense <span class="filter-count">1</span>
+            </button>
           </div>
 
-          <!-- EXACT -->
-          <div class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-role">Auxiliar de Recepción y Validación</h3>
-                  <div class="timeline-company">EXACT</div>
-                </div>
-                <div class="timeline-period">Junio 2025 — Diciembre 2025</div>
-              </div>
-              <ul class="timeline-tasks">
-                <li>Apoyo en la organización, clasificación y digitalización de documentos físicos y electrónicos asegurando la correcta confidencialidad y trazabilidad de la información institucional.</li>
-                <li>Gestión y procesamiento seguro de documentos confidenciales (como valores y tarjetas), garantizando un flujo de control riguroso y sin pérdidas.</li>
-                <li>Elaboración y actualización permanente del inventario de bienes patrimoniales, utilizando herramientas como Excel y escáneres de códigos de barras para una correcta identificación y registro.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- TRÉBOL -->
-          <div class="timeline-item">
-            <div class="timeline-marker"></div>
-            <div class="timeline-card">
-              <div class="timeline-header">
-                <div>
-                  <h3 class="timeline-role">Operador Informático</h3>
-                  <div class="timeline-company">Empresa de plásticos Trébol</div>
-                </div>
-                <div class="timeline-period">Marzo 2024 — Abril 2025</div>
-              </div>
-              <ul class="timeline-tasks">
-                <li>Resolución de incidencias de software y hardware para usuarios internos corporativos.</li>
-                <li>Implementación de copias de seguridad (backups), actualización de antivirus y control de parches de seguridad.</li>
-                <li>Supervisión de procesos batch, gestión de colas de impresión y monitoreo continuo de servidores.</li>
-                <li>Instalación, configuración y mantenimiento preventivo y correctivo de hardware (servidores, estaciones de trabajo) y periféricos.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Formación complementaria y certificaciones -->
-        <div class="cert-grid">
-          <div class="cert-card">
-            <div class="cert-title">Ciberdelitos y Prueba digital en el proceso penal</div>
-            <div class="cert-meta font-mono">UDEAPOLIS (2026) • 24 Horas Académicas</div>
-            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
-              Tratamiento de evidencia forense, cadena de custodia y principios jurídicos-técnicos de preservación digital.
-            </p>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-title">Analista de Datos con Python & Power BI (Intermedio - Avanzado)</div>
-            <div class="cert-meta font-mono">Data Science Analysis (2026) • 120 Horas Académicas</div>
-            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
-              Análisis exploratorio con Pandas, modelado dimensional, DAX avanzado y visualización de KPIs.
-            </p>
-          </div>
-
-          <div class="cert-card">
-            <div class="cert-title">Excel Intermedio & Ofimática Profesional</div>
-            <div class="cert-meta font-mono">UPC & Becas Grupo Romero • 20 Horas | Inglés: BRITANICO</div>
-            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">
-              Funciones avanzadas, tablas dinámicas y análisis estructurado. Idioma inglés nivel básico.
-            </p>
+          <div class="filter-meta" aria-live="polite">
+            <span>Categoría:</span>
+            <strong id="activeFilterLabel">Todos los proyectos</strong>
           </div>
         </div>
 
+        <div class="bento-grid">
+          <section class="bento-card view-banner bento-span-12" aria-labelledby="projectsViewHeading">
+            <div class="view-banner-head">
+              <h1 id="projectsViewHeading" class="view-banner-title">Proyectos Estrella &amp; Arquitectura Técnica</h1>
+              <span id="projectsCounter" class="card-kicker">4 / 4 visibles</span>
+            </div>
+            <p class="view-banner-desc">
+              Haz clic en cualquier proyecto o en <strong>Ver arquitectura</strong> para inspeccionar el flujo técnico paso a paso, las decisiones de ingeniería, el repositorio y la demo en vivo.
+            </p>
+          </section>
+
+          <section id="projects" class="bento-span-12 projects-showcase-wrap" aria-label="Lista de Proyectos Estrella con marco de ventana">
+            <div id="projectsList" class="projects-window-list" aria-live="polite">
+              <!-- Renderizado dinámicamente desde data/projects.json + js/dashboard.js -->
+            </div>
+
+            <div class="projects-more-bar">
+              <span>Explora repositorios adicionales (<em>sumaq-gym</em>, <em>MinimarketInventario</em>, <em>sistema-gestion-escolar</em>, <em>MinijuegoRPG</em>) en GitHub.</span>
+              <a href="https://github.com/XavierEstefanoVasquezYataco/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="projects-more-link">
+                github.com/XavierEstefanoVasquezYataco
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
 
-    <!-- ===============================
-         SECCIÓN PROYECTOS / SECTORES RECUPERADOS
-         =============================== -->
-    <section id="projects" class="projects-section">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-label font-mono">Módulo 03 // Sectores Recuperados</span>
-          <h2 class="section-title">Repositorios & Soluciones de Ingeniería</h2>
-          <p class="section-description">
-            Cada proyecto representa un sector LBA recuperado, catalogado y auditado con vista previa de su simulación gráfica. Explora el código fuente y las fichas de ingeniería.
-          </p>
-        </div>
+      <!-- *********************************************************
+           VISTA 3: CERTIFICACIONES & RECONOCIMIENTOS (3D FLIP 180° + HOLO SHEEN)
+           ********************************************************* -->
+      <div id="view-certificaciones" class="view-panel" data-view="certificaciones" role="region" aria-label="Vista Certificaciones y Reconocimientos" hidden>
 
-        <!-- Barra de Búsqueda Instantánea -->
-        <div class="projects-search-bar" role="search" aria-label="Búsqueda de proyectos">
-          <div class="search-input-wrapper">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="search" id="projectSearchInput" class="projects-search-input" placeholder="Buscar por nombre, tecnología (Java, C++, TypeScript, Python...) o descripción..." aria-label="Buscar proyectos por nombre, descripción o tecnología">
-            <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Limpiar campo de búsqueda">&times;</button>
-          </div>
-        </div>
-
-        <!-- Contenedor de Filtros: Categorías y Tecnologías -->
-        <div class="projects-filters-container">
-          <!-- Filtros por Categoría -->
-          <div class="filter-group" role="tablist" aria-label="Filtrar por categoría">
-            <span class="filter-group-label font-mono">Categoría:</span>
-            <button type="button" class="filter-btn category-filter-btn active" data-category="todos" role="tab" aria-selected="true">
-              [TODOS]
+        <!-- Filtros por área -->
+        <div class="filter-bar" role="toolbar" aria-label="Filtros de Certificaciones por área">
+          <div class="filter-pills">
+            <button type="button" class="filter-btn is-active" data-cert-filter="all" aria-pressed="true">
+              Todos <span class="filter-count">10</span>
             </button>
-            <button type="button" class="filter-btn category-filter-btn" data-category="web" role="tab" aria-selected="false">
-              Desarrollo web
+            <button type="button" class="filter-btn" data-cert-filter="datos" aria-pressed="false">
+              Análisis de Datos &amp; BI <span class="filter-count">4</span>
             </button>
-            <button type="button" class="filter-btn category-filter-btn" data-category="java" role="tab" aria-selected="false">
-              Java
+            <button type="button" class="filter-btn" data-cert-filter="forense" aria-pressed="false">
+              Ciberseguridad &amp; Forense <span class="filter-count">1</span>
             </button>
-            <button type="button" class="filter-btn category-filter-btn" data-category="datos" role="tab" aria-selected="false">
-              Análisis de datos
+            <button type="button" class="filter-btn" data-cert-filter="cloud" aria-pressed="false">
+              Cloud &amp; Redes <span class="filter-count">3</span>
             </button>
-            <button type="button" class="filter-btn category-filter-btn" data-category="juegos" role="tab" aria-selected="false">
-              Videojuegos
+            <button type="button" class="filter-btn" data-cert-filter="utp" aria-pressed="false">
+              Reconocimientos UTP <span class="filter-count">1</span>
             </button>
-            <button type="button" class="filter-btn category-filter-btn" data-category="ia-tools" role="tab" aria-selected="false">
-              IA y Herramientas
+            <button type="button" class="filter-btn" data-cert-filter="idiomas" aria-pressed="false">
+              Idiomas <span class="filter-count">1</span>
             </button>
           </div>
 
-          <!-- Filtros por Tecnología -->
-          <div class="filter-group" role="tablist" aria-label="Filtrar por tecnología">
-            <span class="filter-group-label font-mono">Tecnología:</span>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip active" data-tech="todas" role="tab" aria-selected="true">
-              Todas
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="Java" role="tab" aria-selected="false">
-              Java
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="JavaScript" role="tab" aria-selected="false">
-              JavaScript
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="TypeScript" role="tab" aria-selected="false">
-              TypeScript
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="Python" role="tab" aria-selected="false">
-              Python
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="Power BI" role="tab" aria-selected="false">
-              Power BI
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="C++" role="tab" aria-selected="false">
-              C++
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="MySQL" role="tab" aria-selected="false">
-              MySQL
-            </button>
-            <button type="button" class="filter-btn tech-filter-btn tech-chip" data-tech="HTML/CSS" role="tab" aria-selected="false">
-              HTML/CSS
-            </button>
+          <div class="filter-meta" aria-live="polite">
+            <span>Mostrando:</span>
+            <strong id="certCounter">10 credenciales</strong>
           </div>
         </div>
 
-        <!-- Barra de Estado y Contador de Proyectos -->
-        <div class="projects-status-bar" aria-live="polite">
-          <span id="projectsCount" class="projects-counter">
-            Mostrando <strong>8</strong> de <strong>8</strong> sectores LBA recuperados
-          </span>
-          <button type="button" id="resetFiltersBtn" class="reset-filters-btn font-mono" style="display:none;" aria-label="Restablecer filtros de proyectos">
-            [Restablecer filtros]
+        <div class="bento-grid">
+          <section class="bento-card view-banner bento-span-12" aria-labelledby="certsViewHeading">
+            <div class="view-banner-head">
+              <h1 id="certsViewHeading" class="view-banner-title">Diplomas Verificados &amp; Reconocimientos</h1>
+              <span class="hero-badge-editorial">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Décimo Superior · Promedio 17.94
+              </span>
+            </div>
+            <p class="view-banner-desc">
+              Haz clic en la miniatura de cualquier diploma para ampliarlo o pulsa <strong>Girar diploma</strong> para consultar el temario acreditado, horas y calificación oficial.
+            </p>
+          </section>
+
+          <section id="certifications" class="bento-span-12" aria-label="Cuadrícula de Certificaciones con Volteo 3D">
+            <div class="cert-flip-grid">
+
+              <!-- 1. Data Science Analysis (150h · Nota 19 · Frente + Reverso) -->
+              <article class="cert-flip-card"
+                       data-cert-area="datos"
+                       data-cert-title="Analista de Datos con Python &amp; Power BI"
+                       data-cert-institution="Data Science Analysis"
+                       data-cert-date="150 horas · Nota 19"
+                       data-cert-skills="Python · Pandas · EDA · Power BI · DAX"
+                       data-cert-desc="Programa de alta especialización de 150 horas académicas con calificación 19: manejo de datos con Pandas, análisis exploratorio (EDA), visualización, medidas DAX y dashboards ejecutivos."
+                       data-cert-src="./assets/img/certificaciones/cert-data-science-frente.webp"
+                       data-cert-back-src="./assets/img/certificaciones/cert-data-science-reverso.webp">
+                <div class="cert-flip-inner">
+                  <!-- Cara Frontal -->
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">Data Science Analysis</span>
+                      <span class="cert-grade-badge cert-grade-badge--datos">Nota 19 · 150h</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar certificado Analista de Datos con Python y Power BI">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-data-science-frente.webp" type="image/webp">
+                        <img class="cert-preview-img"
+                             src="./assets/img/certificaciones/cert-data-science-frente.png"
+                             width="1400"
+                             height="1031"
+                             loading="lazy"
+                             alt="Certificado Analista de Datos con Python y Power BI — Data Science Analysis (150 horas, Nota 19)"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-sides" aria-hidden="true">Frente + Reverso</span>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Analista de Datos con Python &amp; Power BI</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--datos">Datos &amp; BI</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Analista de Datos con Python y Power BI para ver temario">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Cara Trasera Oscura -->
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">ANÁLISIS DE DATOS &amp; BI</span>
+                      <span class="cert-back-score">150 horas · Nota 19</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Analista de Datos con Python &amp; Power BI</h3>
+                      <p class="cert-back-issuer">Data Science Analysis · Programa Especializado</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Limpieza y manipulación de datasets con Python y Pandas (DataFrames y Series).</li>
+                      <li>Análisis Exploratorio de Datos (EDA), correlaciones y visualización (Matplotlib/Seaborn).</li>
+                      <li>Modelado dimensional, medidas DAX y tableros ejecutivos interactivos en Power BI.</li>
+                      <li>Integración de scripts Python en Power BI y proyecto integrador evaluado.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. Ilustre Colegio de Abogados de Cañete (24h · Nota 20 · Frente + Reverso) -->
+              <article class="cert-flip-card"
+                       data-cert-area="forense"
+                       data-cert-title="Ciberdelitos y Prueba Digital en el Proceso Penal"
+                       data-cert-institution="Ilustre Colegio de Abogados de Cañete"
+                       data-cert-date="24 horas · Nota 20"
+                       data-cert-skills="Prueba Digital · Ciberseguridad · Cadena de Custodia"
+                       data-cert-desc="Acreditación de 24 horas académicas con nota 20 emitida por el Ilustre Colegio de Abogados de Cañete: tratamiento técnico de evidencia digital, delitos informáticos y trazabilidad forense."
+                       data-cert-src="./assets/img/certificaciones/cert-ciberdelitos-frente.webp"
+                       data-cert-back-src="./assets/img/certificaciones/cert-ciberdelitos-reverso.webp">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">Colegio de Abogados de Cañete</span>
+                      <span class="cert-grade-badge cert-grade-badge--forense">Nota 20 · 24h</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar certificado Ciberdelitos y Prueba Digital en el Proceso Penal">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-ciberdelitos-frente.webp" type="image/webp">
+                        <img class="cert-preview-img"
+                             src="./assets/img/certificaciones/cert-ciberdelitos-frente.png"
+                             width="1400"
+                             height="991"
+                             loading="lazy"
+                             alt="Certificado Ciberdelitos y Prueba Digital en el Proceso Penal — Colegio de Abogados de Cañete (24 horas, Nota 20)"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-sides" aria-hidden="true">Frente + Reverso</span>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Ciberdelitos y Prueba Digital en el Proceso Penal</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--forense">Forense &amp; Seguridad</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Ciberdelitos y Prueba Digital para ver temario">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">CIBERSEGURIDAD &amp; FORENSE</span>
+                      <span class="cert-back-score">24 horas · Nota 20</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Ciberdelitos y Prueba Digital en el Proceso Penal</h3>
+                      <p class="cert-back-issuer">Ilustre Colegio de Abogados de Cañete</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Impacto de la ciberdelincuencia y delitos vinculados con la ciberseguridad.</li>
+                      <li>Investigación técnica y dificultades probatorias de la evidencia digital.</li>
+                      <li>Análisis de estafas, fraudes por internet y usurpación de identidad virtual.</li>
+                      <li>Cadena de custodia, preservación de integridad y trazabilidad forense.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. Microsoft & LinkedIn Learning — Análisis de Datos (11h · 2026) -->
+              <article class="cert-flip-card"
+                       data-cert-area="datos"
+                       data-cert-title="Fundamentos Profesionales del Análisis de Datos"
+                       data-cert-institution="Microsoft &amp; LinkedIn Learning"
+                       data-cert-date="11 horas · 2026"
+                       data-cert-skills="Business Intelligence · Analítica · KPIs · Datos"
+                       data-cert-desc="Certificación profesional de 11 horas por Microsoft y LinkedIn Learning enfocada en fundamentos de analítica de negocio, limpieza de conjuntos de datos y visualización ejecutiva."
+                       data-cert-src="./assets/img/certificaciones/cert-microsoft-analisis-datos.webp">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">Microsoft &amp; LinkedIn</span>
+                      <span class="cert-grade-badge cert-grade-badge--datos">11h · 2026</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar certificado Fundamentos Profesionales del Análisis de Datos">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-microsoft-analisis-datos.webp" type="image/webp">
+                        <img class="cert-preview-img"
+                             src="./assets/img/certificaciones/cert-microsoft-analisis-datos.png"
+                             width="1400"
+                             height="719"
+                             loading="lazy"
+                             alt="Certificado Fundamentos Profesionales del Análisis de Datos — Microsoft y LinkedIn Learning (11 horas, 2026)"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Fundamentos Profesionales del Análisis de Datos</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--datos">Datos &amp; BI</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Fundamentos Profesionales del Análisis de Datos">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">ANÁLISIS DE DATOS &amp; BI</span>
+                      <span class="cert-back-score">11 horas · 2026</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Fundamentos Profesionales del Análisis de Datos</h3>
+                      <p class="cert-back-issuer">Microsoft &amp; LinkedIn Learning</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Ciclo completo de analítica de negocio y calidad del dato empresarial.</li>
+                      <li>Estructuración, consulta y depuración de conjuntos de datos relacionales.</li>
+                      <li>Visualización ejecutiva orientada a KPIs y toma de decisiones estratégicas.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. Microsoft Azure AI Essentials (4h 13min · 2026) -->
+              <article class="cert-flip-card"
+                       data-cert-area="cloud"
+                       data-cert-title="Microsoft Azure AI Essentials"
+                       data-cert-institution="Microsoft &amp; LinkedIn Learning"
+                       data-cert-date="4 h 13 min · 2026"
+                       data-cert-skills="Microsoft Azure · AI · Cloud · IA Responsable"
+                       data-cert-desc="Certificación de Microsoft y LinkedIn Learning (4 h 13 min, 2026): arquitectura de servicios cognitivos, flujos de inteligencia artificial en Azure e IA responsable."
+                       data-cert-src="./assets/img/certificaciones/cert-microsoft-azure-ai.webp">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">Microsoft &amp; LinkedIn</span>
+                      <span class="cert-grade-badge cert-grade-badge--cloud">4h 13m · 2026</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar certificado Microsoft Azure AI Essentials">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-microsoft-azure-ai.webp" type="image/webp">
+                        <img class="cert-preview-img"
+                             src="./assets/img/certificaciones/cert-microsoft-azure-ai.png"
+                             width="1400"
+                             height="784"
+                             loading="lazy"
+                             alt="Certificado Microsoft Azure AI Essentials — Microsoft y LinkedIn Learning (4 h 13 min, 2026)"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Microsoft Azure AI Essentials</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--cloud">Cloud &amp; IA</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Microsoft Azure AI Essentials">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">CLOUD &amp; REDES</span>
+                      <span class="cert-back-score">4 h 13 min · 2026</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Microsoft Azure AI Essentials</h3>
+                      <p class="cert-back-issuer">Microsoft &amp; LinkedIn Learning</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Arquitectura base de servicios cognitivos y machine learning en Azure.</li>
+                      <li>Flujos de integración de inteligencia artificial generativa en la nube.</li>
+                      <li>Principios de seguridad, gobernanza y buenas prácticas de IA responsable.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 5. Introducción a AWS: Servicios Principales (2026) -->
+              <article class="cert-flip-card"
+                       data-cert-area="cloud"
+                       data-cert-title="Introducción a AWS: Servicios Principales"
+                       data-cert-institution="LinkedIn Learning"
+                       data-cert-date="Certificado Profesional · 2026"
+                       data-cert-skills="AWS · Cómputo · Almacenamiento · IAM"
+                       data-cert-desc="Certificación 2026 en servicios principales de Amazon Web Services: infraestructura cloud, cómputo, almacenamiento, seguridad IAM y despliegue escalable."
+                       data-cert-src="./assets/img/certificaciones/cert-aws-servicios-principales.webp">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">LinkedIn Learning</span>
+                      <span class="cert-grade-badge cert-grade-badge--cloud">Certificado · 2026</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar certificado Introducción a AWS Servicios Principales">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-aws-servicios-principales.webp" type="image/webp">
+                        <img class="cert-preview-img"
+                             src="./assets/img/certificaciones/cert-aws-servicios-principales.png"
+                             width="1400"
+                             height="722"
+                             loading="lazy"
+                             alt="Certificado Introducción a AWS: Servicios Principales — LinkedIn Learning (2026)"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Introducción a AWS: Servicios Principales</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--cloud">Cloud &amp; AWS</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Introducción a AWS Servicios Principales">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">CLOUD &amp; REDES</span>
+                      <span class="cert-back-score">Certificado · 2026</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Introducción a AWS: Servicios Principales</h3>
+                      <p class="cert-back-issuer">LinkedIn Learning · Amazon Web Services</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Fundamentos de infraestructura en la nube con Amazon Web Services.</li>
+                      <li>Servicios clave de cómputo, redes virtuales y almacenamiento escalable.</li>
+                      <li>Gestión de identidad, permisos y seguridad mediante AWS IAM.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6. Constancia de Décimo Superior — UTP (Promedio 17.94) -->
+              <article class="cert-flip-card"
+                       data-cert-area="utp"
+                       data-cert-title="Constancia de Décimo Superior"
+                       data-cert-institution="Universidad Tecnológica del Perú (UTP)"
+                       data-cert-date="Promedio 17.94 · Top 10%"
+                       data-cert-skills="Ingeniería de Software · 7º Ciclo · Décimo Superior"
+                       data-cert-desc="Constancia oficial emitida por la Universidad Tecnológica del Perú (UTP) acreditando la pertenencia al Décimo Superior de Ingeniería de Software con promedio ponderado de 17.94."
+                       data-cert-src="./assets/img/certificaciones/cert-utp-decimo-superior.webp">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">Universidad Tecnológica del Perú</span>
+                      <span class="cert-grade-badge cert-grade-badge--utp">Promedio 17.94</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar Constancia de Décimo Superior — UTP">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-utp-decimo-superior.webp" type="image/webp">
+                        <img class="cert-preview-img cert-preview-img--doc"
+                             src="./assets/img/certificaciones/cert-utp-decimo-superior.png"
+                             width="898"
+                             height="1400"
+                             loading="lazy"
+                             alt="Constancia de Pertenencia al Décimo Superior — Universidad Tecnológica del Perú (UTP), Promedio 17.94"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Constancia de Décimo Superior</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--utp">Reconocimiento UTP</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar constancia de Décimo Superior UTP">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">RECONOCIMIENTOS UTP</span>
+                      <span class="cert-back-score">Promedio 17.94</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Constancia de Décimo Superior</h3>
+                      <p class="cert-back-issuer">Universidad Tecnológica del Perú (UTP)</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Reconocimiento oficial de pertenencia al Décimo Superior (Top 10%).</li>
+                      <li>Carrera de Pregrado en Ingeniería de Software (actualmente 7º Ciclo).</li>
+                      <li>Promedio ponderado verificado de 17.94 en período 2025 Ciclo 2 Agosto.</li>
+                      <li>Documento oficial emitido por Secretaría General UTP (enero 2026).</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 7. Excel Intermedio — UPC y Becas Grupo Romero (20 horas) -->
+              <article class="cert-flip-card"
+                       data-cert-area="datos"
+                       data-cert-title="Excel Intermedio"
+                       data-cert-institution="UPC y Becas Grupo Romero"
+                       data-cert-date="20 horas · Certificado Profesional"
+                       data-cert-skills="Excel Intermedio · Tablas Dinámicas · Indicadores"
+                       data-cert-desc="Certificación de 20 horas académicas emitida por UPC y Becas Grupo Romero: tablas dinámicas, funciones avanzadas, estructuración de indicadores y control operativo."
+                       data-cert-src="./assets/img/certificaciones/cert-excel-intermedio-upc.webp">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">UPC · Becas Grupo Romero</span>
+                      <span class="cert-grade-badge cert-grade-badge--datos">20 horas</span>
+                    </div>
+
+                    <button type="button" class="cert-preview js-open-cert" aria-label="Ampliar certificado Excel Intermedio — UPC y Becas Grupo Romero">
+                      <picture>
+                        <source srcset="./assets/img/certificaciones/cert-excel-intermedio-upc.webp" type="image/webp">
+                        <img class="cert-preview-img"
+                             src="./assets/img/certificaciones/cert-excel-intermedio-upc.png"
+                             width="1400"
+                             height="989"
+                             loading="lazy"
+                             alt="Certificado Excel Intermedio — UPC y Becas Grupo Romero (20 horas)"
+                             decoding="async">
+                      </picture>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ampliar
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Excel Intermedio</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--datos">Datos &amp; Ofimática</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Excel Intermedio UPC">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">ANÁLISIS DE DATOS &amp; BI</span>
+                      <span class="cert-back-score">20 horas</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Excel Intermedio</h3>
+                      <p class="cert-back-issuer">UPC y Becas Grupo Romero</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Construcción de tablas dinámicas y segmentación de datos operativos.</li>
+                      <li>Funciones lógicas, búsqueda avanzada y validación estructurada.</li>
+                      <li>Control maestro de inventarios, reportes y seguimiento de indicadores.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver imagen ampliada
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 8. Fundamentos de Redes (Cisco CCNA) — LinkedIn Learning (2026 · Respaldo editorial elegante) -->
+              <article class="cert-flip-card"
+                       data-cert-area="cloud"
+                       data-cert-title="Fundamentos de Redes (Cisco CCNA)"
+                       data-cert-institution="LinkedIn Learning"
+                       data-cert-date="Certificado Profesional · 2026"
+                       data-cert-skills="Cisco CCNA · TCP/IP · Modelo OSI · Enrutamiento"
+                       data-cert-desc="Certificación 2026 orientada a fundamentos de redes Cisco CCNA: direccionamiento IP, modelo OSI/TCP-IP, conmutación, enrutamiento y diagnóstico de conectividad corporativa."
+                       data-cert-src="">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">LinkedIn Learning</span>
+                      <span class="cert-grade-badge cert-grade-badge--cloud">Certificado · 2026</span>
+                    </div>
+
+                    <button type="button" class="cert-preview cert-preview--editorial js-open-cert" aria-label="Ver ficha de certificación Fundamentos de Redes Cisco CCNA">
+                      <div class="cert-editorial-fallback cert-editorial-fallback--cloud" aria-hidden="true">
+                        <div class="cert-ed-top">
+                          <span class="cert-ed-kicker">LINKEDIN LEARNING · 2026</span>
+                          <span class="cert-ed-seal">CCNA</span>
+                        </div>
+                        <div class="cert-ed-body">
+                          <span class="cert-ed-title">Fundamentos de Redes</span>
+                          <span class="cert-ed-sub">Cisco CCNA · TCP/IP · Enrutamiento</span>
+                        </div>
+                        <div class="cert-ed-foot">
+                          <span>Credencial Verificada</span>
+                        </div>
+                      </div>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ver ficha
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Fundamentos de Redes (Cisco CCNA)</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--cloud">Cloud &amp; Redes</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Fundamentos de Redes Cisco CCNA">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">CLOUD &amp; REDES</span>
+                      <span class="cert-back-score">Certificado · 2026</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Fundamentos de Redes (Cisco CCNA)</h3>
+                      <p class="cert-back-issuer">LinkedIn Learning · 2026</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Arquitectura de redes bajo modelos OSI y TCP/IP y direccionamiento IPv4/IPv6.</li>
+                      <li>Principios de conmutación (switching), VLANs y enrutamiento corporativo.</li>
+                      <li>Diagnóstico de conectividad, protocolos esenciales y soporte de red.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver ficha completa
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 9. Desafío de Programación: Python para Ciencia de Datos — LinkedIn Learning (2026 · Respaldo editorial elegante) -->
+              <article class="cert-flip-card"
+                       data-cert-area="datos"
+                       data-cert-title="Desafío de Programación: Python para Ciencia de Datos"
+                       data-cert-institution="LinkedIn Learning"
+                       data-cert-date="Certificado Profesional · 2026"
+                       data-cert-skills="Python · Ciencia de Datos · Pandas · Algoritmos"
+                       data-cert-desc="Desafío práctico 2026 en LinkedIn Learning centrado en resolución de problemas con Python aplicado a ciencia de datos, manipulación estructurada de datasets y lógica analítica."
+                       data-cert-src="">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">LinkedIn Learning</span>
+                      <span class="cert-grade-badge cert-grade-badge--datos">Desafío · 2026</span>
+                    </div>
+
+                    <button type="button" class="cert-preview cert-preview--editorial js-open-cert" aria-label="Ver ficha Desafío de Programación Python para Ciencia de Datos">
+                      <div class="cert-editorial-fallback cert-editorial-fallback--datos" aria-hidden="true">
+                        <div class="cert-ed-top">
+                          <span class="cert-ed-kicker">LINKEDIN LEARNING · 2026</span>
+                          <span class="cert-ed-seal">PY</span>
+                        </div>
+                        <div class="cert-ed-body">
+                          <span class="cert-ed-title">Python · Ciencia de Datos</span>
+                          <span class="cert-ed-sub">Desafío de Programación · Análisis</span>
+                        </div>
+                        <div class="cert-ed-foot">
+                          <span>Credencial Verificada</span>
+                        </div>
+                      </div>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ver ficha
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Desafío de Programación: Python para Ciencia de Datos</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--datos">Datos &amp; BI</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar diploma Desafío de Programación Python para Ciencia de Datos">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">ANÁLISIS DE DATOS &amp; BI</span>
+                      <span class="cert-back-score">Desafío · 2026</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Desafío de Programación: Python para Ciencia de Datos</h3>
+                      <p class="cert-back-issuer">LinkedIn Learning · 2026</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Resolución de retos prácticos de procesamiento y limpieza de datos en Python.</li>
+                      <li>Uso eficiente de estructuras de datos, funciones y pipelines analíticos.</li>
+                      <li>Transformación y extracción de métricas reproducibles para ciencia de datos.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver ficha completa
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 10. Inglés Básico — BRITÁNICO (Ciclo 2 · Respaldo editorial elegante) -->
+              <article class="cert-flip-card"
+                       data-cert-area="idiomas"
+                       data-cert-title="Inglés Básico — Ciclo 2"
+                       data-cert-institution="Asociación Cultural Peruano Británica (BRITÁNICO)"
+                       data-cert-date="Idiomas · Ciclo 2"
+                       data-cert-skills="Inglés Básico · Comprensión Técnica · BRITÁNICO"
+                       data-cert-desc="Formación acreditada en idioma inglés (Nivel Básico, Ciclo 2) impartida por la Asociación Cultural Peruano Británica (BRITÁNICO), orientada a comprensión lectora y documentación técnica."
+                       data-cert-src="">
+                <div class="cert-flip-inner">
+                  <div class="cert-face cert-face--front">
+                    <span class="cert-holo-sheen" aria-hidden="true"></span>
+
+                    <div class="cert-front-head">
+                      <span class="cert-issuer">BRITÁNICO</span>
+                      <span class="cert-grade-badge cert-grade-badge--idiomas">Ciclo 2</span>
+                    </div>
+
+                    <button type="button" class="cert-preview cert-preview--editorial js-open-cert" aria-label="Ver ficha de certificación Inglés Básico BRITÁNICO Ciclo 2">
+                      <div class="cert-editorial-fallback cert-editorial-fallback--idiomas" aria-hidden="true">
+                        <div class="cert-ed-top">
+                          <span class="cert-ed-kicker">BRITÁNICO · IDIOMAS</span>
+                          <span class="cert-ed-seal">EN</span>
+                        </div>
+                        <div class="cert-ed-body">
+                          <span class="cert-ed-title">Inglés Básico</span>
+                          <span class="cert-ed-sub">Ciclo 2 · Comprensión Técnica</span>
+                        </div>
+                        <div class="cert-ed-foot">
+                          <span>Formación Acreditada</span>
+                        </div>
+                      </div>
+                      <span class="cert-preview-zoom" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        Ver ficha
+                      </span>
+                    </button>
+
+                    <h2 class="cert-card-title">Inglés Básico</h2>
+
+                    <div class="cert-front-foot">
+                      <span class="cert-area-tag cert-area-tag--idiomas">Idiomas · Ciclo 2</span>
+                      <button type="button" class="cert-flip-trigger js-flip-cert" aria-label="Girar tarjeta Inglés Básico BRITÁNICO">
+                        Girar diploma
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="cert-face cert-face--back" aria-hidden="true">
+                    <div class="cert-back-head">
+                      <span class="cert-back-area">IDIOMAS · BRITÁNICO</span>
+                      <span class="cert-back-score">Ciclo 2</span>
+                    </div>
+
+                    <div class="cert-back-title-block">
+                      <h3 class="cert-back-title">Inglés Básico — Ciclo 2</h3>
+                      <p class="cert-back-issuer">Asociación Cultural Peruano Británica</p>
+                    </div>
+
+                    <ul class="cert-back-syllabus">
+                      <li>Formación estructurada en gramática, vocabulario y comunicación esencial.</li>
+                      <li>Lectura e interpretación de documentación técnica de software, cloud y TI.</li>
+                      <li>Nivel Básico · Ciclo 2 en la Asociación Cultural Peruano Británica.</li>
+                    </ul>
+
+                    <div class="cert-back-actions">
+                      <button type="button" class="cert-back-btn cert-back-btn--primary js-open-cert" tabindex="-1">
+                        Ver ficha completa
+                      </button>
+                      <button type="button" class="cert-back-btn cert-back-btn--ghost js-flip-cert" tabindex="-1">
+                        Ver anverso
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- Franja de Respaldo Universitario (Sin duplicar tarjetas) -->
+          <section class="bento-card bento-span-12 academic-strip-card" aria-labelledby="academicStripHeading">
+            <div class="academic-strip-inline">
+              <div>
+                <h2 id="academicStripHeading" class="academic-mini-title">Ingeniería de Software — 7º Ciclo · Universidad Tecnológica del Perú (UTP)</h2>
+                <p class="academic-mini-sub">Pregrado Universitario · 2024 – En curso</p>
+              </div>
+              <span class="hero-badge-editorial">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Décimo Superior · Promedio 17.94
+              </span>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           FOOTER EDITORIAL SOBRIO (HORA DE LIMA + CRÉDITOS + SUBIR)
+           ========================================================= -->
+      <footer class="editorial-footer" role="contentinfo">
+        <div class="footer-block footer-block--clock">
+          <span class="footer-clock-dot" aria-hidden="true"></span>
+          <span>LIMA, PE</span>
+          <span class="footer-clock-sep" aria-hidden="true">·</span>
+          <time id="limaClock" datetime="">--:--</time>
+          <span class="footer-clock-sep" aria-hidden="true">·</span>
+          <span class="footer-clock-zone">UTC-5</span>
+        </div>
+
+        <div class="footer-block footer-block--meta">
+          <span class="footer-copy">Xavier Estefano Vásquez Yataco · Portafolio 2026</span>
+          <button type="button" id="scrollToTopBtn" class="footer-top-btn" aria-label="Volver al inicio de la vista actual">
+            Subir
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
           </button>
         </div>
+      </footer>
 
-        <!-- Contenedor dinámico de proyectos (Grid adaptable) -->
-        <div id="projectsGrid" class="projects-grid" aria-live="polite">
-          <!-- Renderizado dinámico con mockups por js/projects.js -->
-        </div>
+    </main>
+  </div>
 
-      </div>
-    </section>
-
-    <!-- ===============================
-         SECCIÓN STACK & HABILIDADES
-         =============================== -->
-    <section id="stack" class="skills-section">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-label">Módulo 04 // Inventario de Capacidades</span>
-          <h2 class="section-title">Stack Técnico & Herramientas Forenses</h2>
-          <p class="section-description">
-            Herramientas dominadas para entornos de laboratorio, desarrollo de aplicaciones y procesamiento de datos.
+  <!-- =========================================================
+       PANEL LATERAL DESLIZABLE: ARQUITECTURA TÉCNICA (VISTA 2)
+       ========================================================= -->
+  <div id="archDrawerOverlay"
+       class="arch-drawer-overlay"
+       role="dialog"
+       aria-modal="true"
+       aria-hidden="true"
+       aria-labelledby="archDrawerTitle">
+    <aside id="archDrawer" class="arch-drawer">
+      <div class="arch-drawer-header">
+        <div class="arch-drawer-head-copy">
+          <h3 id="archDrawerTitle" class="arch-drawer-title">Proyecto</h3>
+          <p class="arch-drawer-sub">
+            <span id="archDrawerDot" class="arch-drawer-dot" aria-hidden="true"></span>
+            <span id="archDrawerSubtitle">Arquitectura técnica y flujo paso a paso</span>
           </p>
         </div>
-
-        <div class="skills-matrix">
-          
-          <!-- SOPORTE Y FORENSE -->
-          <div class="skill-cluster">
-            <div class="cluster-header">
-              <span class="cluster-id">[CLUSTER-01]</span>
-              <h3 class="cluster-title">Soporte TI & Recuperación Forense</h3>
-            </div>
-            <div class="skill-list">
-              <span class="tag">PC-3000 Hardware</span>
-              <span class="tag">UFS Explorer</span>
-              <span class="tag">R-Studio</span>
-              <span class="tag">CMD / Diskpart</span>
-              <span class="tag">Clonación LBA</span>
-              <span class="tag">Diagnóstico Hardware</span>
-              <span class="tag">Mantenimiento PC/Laptop</span>
-              <span class="tag">Backups Masivos</span>
-            </div>
-          </div>
-
-          <!-- DESARROLLO DE SOFTWARE -->
-          <div class="skill-cluster">
-            <div class="cluster-header">
-              <span class="cluster-id">[CLUSTER-02]</span>
-              <h3 class="cluster-title">Desarrollo de Software & Web</h3>
-            </div>
-            <div class="skill-list">
-              <span class="tag">Java</span>
-              <span class="tag">C++ (POO)</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">JavaScript (ES6+)</span>
-              <span class="tag">HTML5 & CSS3</span>
-              <span class="tag">SQL / MySQL</span>
-              <span class="tag">Patrón MVC</span>
-              <span class="tag">UI/UX Responsivo</span>
-            </div>
-          </div>
-
-          <!-- ANÁLISIS DE DATOS -->
-          <div class="skill-cluster">
-            <div class="cluster-header">
-              <span class="cluster-id">[CLUSTER-03]</span>
-              <h3 class="cluster-title">Análisis de Datos & BI</h3>
-            </div>
-            <div class="skill-list">
-              <span class="tag">Power BI (Avanzado)</span>
-              <span class="tag">DAX Complejo</span>
-              <span class="tag">Power Query (ETL)</span>
-              <span class="tag">Modelado Estrella</span>
-              <span class="tag">Python (Pandas/EDA)</span>
-              <span class="tag">Excel Profesional</span>
-              <span class="tag">Dashboards KPIs</span>
-              <span class="tag">Trazabilidad de Datos</span>
-            </div>
-          </div>
-
-          <!-- METODOLOGÍAS Y GESTIÓN -->
-          <div class="skill-cluster">
-            <div class="cluster-header">
-              <span class="cluster-id">[CLUSTER-04]</span>
-              <h3 class="cluster-title">Metodologías & Despliegue</h3>
-            </div>
-            <div class="skill-list">
-              <span class="tag">SCRUM / Ágil</span>
-              <span class="tag">Git & GitHub</span>
-              <span class="tag">Netlify Deployment</span>
-              <span class="tag">Auditoría Documental</span>
-              <span class="tag">Inventario Patrimonial</span>
-              <span class="tag">Resolución de Incidencias</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===============================
-         SECCIÓN CONTACTO / TERMINAL
-         =============================== -->
-    <section id="contact" class="contact-section">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-label">Módulo 05 // Conexión & Enlace</span>
-          <h2 class="section-title">Canales de Comunicación Directa</h2>
-          <p class="section-description">
-            Disponible para oportunidades de prácticas profesionales y roles de ingeniería en Lima, Perú o remoto.
-          </p>
-        </div>
-
-        <div class="contact-console">
-          
-          <!-- Enlaces de contacto -->
-          <div class="contact-channels">
-            
-            <a href="mailto:xavier.vasquez.y@hotmail.com" class="channel-card" aria-label="Enviar correo electrónico a Xavier Vásquez">
-              <div class="channel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <div class="channel-info">
-                <span class="channel-label">Correo Electrónico Oficial</span>
-                <span class="channel-value">xavier.vasquez.y@hotmail.com</span>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/xaviere-vasquezy/" target="_blank" rel="noopener noreferrer" class="channel-card" aria-label="Visitar perfil de LinkedIn de Xavier">
-              <div class="channel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </div>
-              <div class="channel-info">
-                <span class="channel-label">LinkedIn</span>
-                <span class="channel-value">linkedin.com/in/xaviere-vasquezy/</span>
-              </div>
-            </a>
-
-            <a href="https://github.com/XavierEstefanoVasquezYataco" target="_blank" rel="noopener noreferrer" class="channel-card" aria-label="Visitar cuenta de GitHub de Xavier">
-              <div class="channel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              </div>
-              <div class="channel-info">
-                <span class="channel-label">GitHub</span>
-                <span class="channel-value">github.com/XavierEstefanoVasquezYataco</span>
-              </div>
-            </a>
-
-            <div class="channel-card">
-              <div class="channel-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              </div>
-              <div class="channel-info" style="flex-grow:1;">
-                <span class="channel-label">Teléfono Directo</span>
-                <span class="channel-value">+51 980 426 050</span>
-              </div>
-              <button type="button" id="copyEmailBtn" class="btn btn-secondary btn-sm">
-                Copiar Email
-              </button>
-            </div>
-
-          </div>
-
-          <!-- Terminal interactiva de comandos -->
-          <div class="terminal-contact-box">
-            <div>
-              <div style="color:var(--accent); font-size:0.75rem; margin-bottom: 8px;">
-                > CONSOLA DE ENLACE RÁPIDO // VISITOR SHELL
-              </div>
-              <div id="terminalOutput" style="min-height: 120px; max-height: 160px; overflow-y: auto; font-size: 0.78rem;">
-                <div class="terminal-line dim">Escribe "help" para ver los comandos interactivos.</div>
-              </div>
-            </div>
-            
-            <div style="display:flex; align-items:center; gap: 6px; border-top: 1px solid var(--border-dim); padding-top: 8px;">
-              <span style="color:var(--accent);">></span>
-              <input type="text" id="terminalInput" placeholder="status, cv, contact, stack..." style="background:transparent; border:none; color:var(--text-primary); font-family:var(--font-mono); font-size:0.8rem; width:100%; outline:none;" aria-label="Línea de comando interactiva">
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===============================
-       MODAL DE ESTUDIO DE CASO (FICHA TÉCNICA & MOCKUP)
-       =============================== -->
-  <div id="caseStudyModal" class="case-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="case-modal">
-      <div class="case-modal-header">
-        <h3 id="modalTitle" class="case-modal-title font-mono">Ficha Técnica // Sector LBA</h3>
-        <button type="button" id="closeModalBtn" class="close-modal-btn" aria-label="Cerrar modal">&times;</button>
-      </div>
-
-      <!-- Selector de pestañas Ficha Técnica / Simulación UI -->
-      <div id="caseStudyTabs" class="modal-tabs" style="display:none;">
-        <button type="button" class="modal-tab-btn active" id="tabBtnFicha" data-tab="ficha">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          01. Ficha Técnica
-        </button>
-        <button type="button" class="modal-tab-btn" id="tabBtnMockup" data-tab="mockup">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          02. Simulación UI (Mockup)
+        <button type="button" id="closeArchDrawerBtn" class="arch-drawer-close" aria-label="Cerrar panel de arquitectura técnica">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
 
-      <!-- Cuerpo de Ficha Técnica -->
-      <div id="caseStudyBodyFicha" class="case-modal-body">
-        
-        <div class="case-block">
-          <span class="case-block-label">01. Problema Abordado</span>
-          <p id="modalProblem" class="case-block-content"></p>
+      <div class="arch-drawer-body">
+        <div class="arch-flow-section">
+          <p class="arch-section-label">Flujo Técnico Paso a Paso</p>
+          <ol id="archFlowDiagram" class="arch-flow-diagram">
+            <!-- Renderizado dinámicamente desde js/dashboard.js -->
+          </ol>
         </div>
 
-        <div class="case-block">
-          <span class="case-block-label">02. Solución de Ingeniería</span>
-          <p id="modalSolution" class="case-block-content"></p>
+        <div id="archHighlightsSection" class="arch-highlights-section">
+          <p class="arch-section-label">Decisiones &amp; Logros Técnicos</p>
+          <ul id="archHighlightsList" class="arch-highlights-list"></ul>
         </div>
 
-        <div class="case-block">
-          <span class="case-block-label">03. Reto Técnico & Arquitectura</span>
-          <p id="modalChallenge" class="case-block-content"></p>
+        <div class="arch-summary-grid">
+          <div class="arch-info-box">
+            <p class="arch-section-label">Contexto &amp; Desafío</p>
+            <p id="archProblem" class="arch-info-text"></p>
+          </div>
+          <div class="arch-info-box">
+            <p class="arch-section-label">Resultado Verificable</p>
+            <p id="archResult" class="arch-info-text"></p>
+          </div>
         </div>
 
-        <div class="case-block">
-          <span class="case-block-label">04. Stack Técnico</span>
-          <p id="modalStack" class="case-block-content font-mono" style="color:var(--accent);"></p>
+        <div class="arch-stack-section">
+          <p class="arch-section-label">Stack Aplicado</p>
+          <div id="archStackTags" class="project-tags"></div>
         </div>
-
-        <div class="case-block">
-          <span class="case-block-label">05. Resultado</span>
-          <p id="modalResult" class="case-block-content"></p>
-        </div>
-
-        <div class="case-block">
-          <span class="case-block-label">06. Métricas de Integridad</span>
-          <p id="modalMetrics" class="case-block-content font-mono" style="font-size:0.82rem; color:var(--status-recovered);"></p>
-        </div>
-
       </div>
 
-      <!-- Cuerpo de Simulación UI del Proyecto -->
-      <div id="caseStudyBodyMockup" class="case-modal-body mockup-scope" style="display:none; padding:16px;">
-        <!-- Mockup dinámico inyectado aquí -->
+      <div id="archDrawerFooter" class="arch-drawer-footer">
+        <!-- Botones prominentes Demo Interactiva y GitHub -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       VISOR MODAL / LIGHTBOX AMPLIADO DE CERTIFICADOS (VISTA 3)
+       ========================================================= -->
+  <div id="certLightboxModal" class="modal-overlay cert-lightbox-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="certModalTitle">
+    <div class="modal-panel cert-lightbox-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="certModalTitle" class="card-title">Certificado</h3>
+          <p id="certModalMeta" class="modal-section-label">Certificación Verificada</p>
+        </div>
+        <div class="cert-lightbox-header-actions">
+          <button type="button" id="certFlipBtn" class="cert-flip-btn" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+            <span id="certFlipBtnLabel">Ver reverso / temario</span>
+          </button>
+          <button type="button" id="closeCertModalBtn" class="modal-close" aria-label="Cerrar visor de certificado">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cert-lightbox-body">
+        <div id="certLightboxStage" class="cert-lightbox-stage">
+          <img id="certLightboxImg" class="cert-lightbox-img" alt="" hidden>
+          <div id="certLightboxFallback" class="cert-lightbox-fallback" hidden>
+            <div class="cert-sheet">
+              <h4 id="certSheetTitle" class="cert-sheet-title">Título del Certificado</h4>
+              <p id="certSheetInst" class="cert-sheet-kicker">INSTITUCIÓN</p>
+              <p class="cert-sheet-holder">Otorgado a <strong>Xavier Estefano Vásquez Yataco</strong></p>
+              <p id="certSheetDesc" class="cert-sheet-desc"></p>
+              <div class="cert-sheet-footer">
+                <span id="certSheetDate" class="cert-sheet-badge">Verificado</span>
+                <span id="certSheetPath" class="cert-sheet-path">assets/img/certificaciones/</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-lightbox-foot">
+          <span id="certLightboxSkills" class="cert-lightbox-skills"></span>
+          <span class="cert-lightbox-hint">Pulsa <kbd>ESC</kbd> o haz clic fuera para cerrar</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ===============================
-       MODAL DE SIMULACIÓN UI (MOCKUP EXPANDIDO)
-       =============================== -->
-  <div id="mockupModal" class="mockup-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mockupModalTitle">
-    <div class="mockup-modal-container">
-      <div class="mockup-modal-header">
-        <div class="mockup-modal-title-group">
-          <span class="font-mono" style="color:var(--accent); font-size:0.75rem;">// SIMULACIÓN FORENSE & PROTOTIPO INTERACTIVO</span>
-          <h3 id="mockupModalTitle" class="mockup-modal-title">Simulación UI</h3>
-        </div>
-        <div class="mockup-modal-actions">
-          <a id="mockupExternalLink" href="assets/mockups/mockups-portafolio.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="Abrir galería completa en nueva pestaña">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            Ver Todo [HTML]
-          </a>
-          <button type="button" id="closeMockupModalBtn" class="close-modal-btn" aria-label="Cerrar simulación">&times;</button>
+  <!-- =========================================================
+       ENTRADA PRINCIPAL 3D INTERACTIVA EN THREE.JS (ENFOQUE A)
+       Conservada intacta · Cero fricción para reclutadores
+       ========================================================= -->
+  <div id="studio3DOverlay"
+       class="studio3d-overlay"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Estudio interactivo 3D de Xavier Estefano Vásquez Yataco">
+
+    <!-- Canvas WebGL Three.js -->
+    <div id="studio3DCanvasHost" class="studio3d-canvas-host" aria-hidden="true"></div>
+
+    <!-- Barra Superior Cero Fricción (siempre visible) -->
+    <header class="studio3d-topbar">
+      <div class="studio3d-brand">
+        <span class="studio3d-monogram" aria-hidden="true">XV</span>
+        <div class="studio3d-brand-meta">
+          <span class="studio3d-brand-name">Xavier Estefano Vásquez Yataco</span>
+          <span class="studio3d-brand-sub">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            Ing. de Software · Datos (BI) · Soporte Forense
+          </span>
         </div>
       </div>
-      <div class="mockup-modal-body mockup-scope" id="mockupModalContent">
-        <!-- Mockup inyectado dinámicamente -->
+
+      <div class="studio3d-actions">
+        <button type="button"
+                class="studio3d-ambient-btn"
+                data-ambient-toggle
+                aria-pressed="false"
+                aria-label="Activar música ambiental suave"
+                title="Música ambiental: OFF">
+          <svg class="ambient-icon ambient-icon--off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          <svg class="ambient-icon ambient-icon--on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span>Música: <strong class="js-ambient-state">OFF</strong></span>
+        </button>
+
+        <a href="./assets/cv/CV_Xavier_Vasquez_Yataco.pdf"
+           download="CV_Xavier_Vasquez_Yataco.pdf"
+           data-cv-download
+           data-cv-idle="Descargar CV"
+           class="btn btn-editorial btn-sm">
+          <span class="cv-btn-icon" aria-hidden="true">
+            <svg class="cv-download-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="cv-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><g class="cv-arrow"><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></g></svg>
+          </span>
+          <span class="cv-btn-label">Descargar CV</span>
+        </a>
+
+        <button type="button" id="enterPortfolioBtn" class="btn btn-ink btn-sm">
+          Entrar al portafolio
+          <svg class="btn-accent-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
       </div>
+    </header>
+
+    <!-- Etiqueta flotante fija guiando el foco inicial al Altavoz J.A.R.V.I.S. -->
+    <button type="button"
+            id="studio3DJarvisCallout"
+            class="studio3d-jarvis-callout"
+            aria-label="Activar J.A.R.V.I.S. (Recorrido guiado)">
+      <span class="studio3d-callout-pulse" aria-hidden="true"></span>
+      <span class="studio3d-callout-text">
+        <span id="studio3DJarvisCalloutMain" class="studio3d-callout-main">Activar J.A.R.V.I.S.</span>
+        <span class="studio3d-callout-sub">(Recorrido guiado)</span>
+      </span>
+      <span class="studio3d-callout-stem" aria-hidden="true"></span>
+    </button>
+
+    <!-- Tooltip flotante dinámico controlado por Raycaster -->
+    <div id="studio3DTooltip" class="studio3d-tooltip" role="tooltip" aria-hidden="true">
+      <span class="studio3d-tooltip-dot" aria-hidden="true"></span>
+      <span id="studio3DTooltipLabel" class="studio3d-tooltip-label">Abrir Proyectos</span>
+      <span id="studio3DTooltipHint" class="studio3d-tooltip-hint">Clic</span>
+    </div>
+
+    <!-- Barra Inferior: Subtítulos J.A.R.V.I.S. + Dock accesible de los 4 objetos 3D -->
+    <div class="studio3d-bottom">
+      <!-- Subtítulos limpios cuando J.A.R.V.I.S. habla en el escritorio 3D -->
+      <div id="studio3DSubtitleCard" class="studio3d-subtitle-card" hidden>
+        <div class="studio3d-sub-left">
+          <div class="studio3d-sub-meta">
+            <span id="studio3DJarvisEq" class="jarvis-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="studio3DJarvisPhase">J.A.R.V.I.S. · FASE 01 / 04</span>
+          </div>
+          <p id="studio3DJarvisSubtitle" class="studio3d-sub-text" aria-live="polite"></p>
+        </div>
+        <div class="studio3d-sub-controls">
+          <button type="button" id="studio3DJarvisPause" class="studio3d-sub-btn" aria-label="Pausar o reanudar narración">Pausar</button>
+          <button type="button" id="studio3DJarvisMute" class="studio3d-sub-btn" aria-label="Silenciar narración">Audio</button>
+          <button type="button" id="studio3DJarvisSkip" class="studio3d-sub-btn studio3d-sub-btn--skip" aria-label="Saltar recorrido e ir directo al portafolio">Saltar <kbd>ESC</kbd></button>
+        </div>
+      </div>
+
+      <!-- Dock interactivo de los 4 objetos del escritorio -->
+      <nav class="studio3d-dock" aria-label="Objetos interactivos del escritorio 3D">
+        <button type="button" class="studio3d-dock-btn" data-studio-object="monitor">
+          <span class="studio3d-dock-num">01</span> Monitor · Proyectos
+        </button>
+        <button type="button" class="studio3d-dock-btn" data-studio-object="pc3000">
+          <span class="studio3d-dock-num">02</span> PC-3000 · Resumen
+        </button>
+        <button type="button" class="studio3d-dock-btn" data-studio-object="laptop">
+          <span class="studio3d-dock-num">03</span> Laptop · Certificaciones
+        </button>
+        <button type="button" class="studio3d-dock-btn" data-studio-object="speaker">
+          <span class="studio3d-dock-num">04</span> Altavoz · J.A.R.V.I.S.
+        </button>
+        <span class="studio3d-kbd-hint"><kbd>ESC</kbd> entrar</span>
+      </nav>
     </div>
   </div>
 
-  <!-- ===============================
-       FOOTER
-       =============================== -->
-  <footer class="footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div>
-        <span>Xavier Estefano Vásquez Yataco • 7° Ciclo UTP • Lima, Perú</span>
-      </div>
-      <div>
-        <span id="liveVerifyHash" class="footer-hash font-mono">SHA256:7F2A-20261104-XVY</span>
-      </div>
-      <div>
-        <span>Desplegado en Netlify • 100% Nativo (HTML/CSS/JS)</span>
-      </div>
-    </div>
-  </footer>
+  <!-- Tooltip compacto oscuro flotante para chips del Stack Técnico -->
+  <div id="stackTooltip" class="stack-floating-tooltip" role="tooltip" aria-hidden="true"></div>
 
-  <!-- Scripts -->
-  <script src="js/hero-scan.js"></script>
-  <script src="js/mockups.js"></script>
-  <script src="js/projects.js"></script>
-  <script src="js/main.js"></script>
+  <!-- Anunciador accesible para lectores de pantalla al cambiar de vista -->
+  <div id="viewAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Toast de feedback instantáneo -->
+  <div id="toastFeedback" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts Modulares Diferidos (Three.js se carga bajo demanda solo en escritorio con WebGL) -->
+  <script src="js/stack-data.js" defer></script>
+  <script src="js/jarvis-audio.js" defer></script>
+  <script src="js/ambient-audio.js" defer></script>
+  <script src="js/liquid-canvas.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/studio-3d.js" defer></script>
 </body>
 </html>
