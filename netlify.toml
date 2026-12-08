@@ -14,18 +14,25 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
-# Caché para recursos estáticos (CSS, JS, fuentes e imágenes)
+# Revalidación instantánea vía ETag para estilos, scripts y CV (evita estilos/CV obsoletos tras despliegues)
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
+# Caché larga para assets multimedia (imágenes y audio)
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Revalidación inmediata específicamente para el CV PDF descargable
+[[headers]]
+  for = "/assets/cv/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
